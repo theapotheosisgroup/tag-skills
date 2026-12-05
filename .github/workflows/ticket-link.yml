@@ -28,10 +28,9 @@ on:
 
 permissions: {}
 
-# A newer event on the same pull request replaces the older run.
-concurrency:
-  group: ticket-link-${{ github.event.pull_request.number }}
-  cancel-in-progress: true
+# No concurrency group, on purpose: a run takes seconds, and a pull request opened with a label
+# fires `opened` and `labeled` together, so cancelling the older run would leave a cancelled
+# check on it. GitHub shows the newest run's verdict.
 
 env:
   # A ticket identifier: a project key, a hyphen, a number. Narrow it to the Plane projects' own
