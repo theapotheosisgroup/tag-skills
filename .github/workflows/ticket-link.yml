@@ -1,0 +1,102 @@
+name: ticket-link
+
+# NO TICKET, NO BRANCH. Work is claimed in Plane before it starts, whoever's agent does it, and the
+# pull request says which ticket it was claimed under. This check fails a pull request into develop
+# (or a hotfix into main) that names no ticket identifier, such as TAG-123, in its title, its branch
+# name or its description.
+#
+# EXEMPT, each said in the run's summary:
+#   - a pull request opened by a bot (Dependabot, a GitHub App);
+#   - a release pull request, develop into main, and the back-merge, main into develop;
+#   - a pull request carrying the label `no-ticket`, whose description says why.
+#
+# The same file is in every TAG repository: change them together. It uses no action (so there is
+# nothing to pin), checks out no code, calls nothing outside GitHub and holds no token permission.
+# It reads the pull request from the event, through `env` and never inside the script, so a title
+# or a description cannot inject a command.
+#
+# It runs again when the title, the description or the labels change (`edited`, `labeled`,
+# `unlabeled`), which is why it is its own workflow: the same triggers on CI would rebuild
+# everything for a retitle. It reports on pull requests into main too, so a ruleset that covers
+# both branches can require `ticket-link` without holding a release back. NOT REQUIRED TODAY:
+# no ruleset names it until the mission lead adds it.
+
+on:
+  pull_request:
+    types: [opened, reopened, synchronize, edited, labeled, unlabeled]
+    branches: [develop, main]
+
+permissions: {}
+
+# A newer event on the same pull request replaces the older run.
+concurrency:
+  group: ticket-link-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+env:
+  # A ticket identifier: a project key, a hyphen, a number. Narrow it to the Plane projects' own
+  # keys, for example '(TAG|ALE)-[0-9]+', once that list is fixed: as written, SHA-256 or UTF-8 in
+  # a description also counts.
+  TICKET_PATTERN: "[A-Z][A-Z0-9]+-[0-9]+"
+
+jobs:
+  ticket-link:
+    name: ticket-link
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: The pull request names a ticket, or an exemption
+        env:
+          BASE: ${{ github.event.pull_request.base.ref }}
+          HEAD: ${{ github.event.pull_request.head.ref }}
+          TITLE: ${{ github.event.pull_request.title }}
+          BODY: ${{ github.event.pull_request.body }}
+          AUTHOR: ${{ github.event.pull_request.user.login }}
+          AUTHOR_TYPE: ${{ github.event.pull_request.user.type }}
+          NO_TICKET_LABEL: ${{ contains(github.event.pull_request.labels.*.name, 'no-ticket') }}
+        run: |
+          set -euo pipefail
+
+          # One line on the run's summary page and in the log, then the verdict.
+          pass() {
+            echo "ticket-link: $1" | tee -a "$GITHUB_STEP_SUMMARY"
+            exit 0
+          }
+
+          # The identifier, standing on its own: not inside a longer word or number.
+          ticket_in() {
+            local bounded="(^|[^A-Za-z0-9])(${TICKET_PATTERN})(\$|[^A-Za-z0-9])"
+            if [[ "$1" =~ $bounded ]]; then
+              ticket="${BASH_REMATCH[2]}"
+              return 0
+            fi
+            return 1
+          }
+
+          if [ "$HEAD" = "develop" ] && [ "$BASE" = "main" ]; then
+            pass "exempt, a release pull request (develop into main)"
+          fi
+          if [ "$HEAD" = "main" ] && [ "$BASE" = "develop" ]; then
+            pass "exempt, the back-merge of main into develop"
+          fi
+          if [ "$AUTHOR_TYPE" = "Bot" ] || [[ "$AUTHOR" == *"[bot]" ]]; then
+            pass "exempt, opened by a bot"
+          fi
+          if [ "$NO_TICKET_LABEL" = "true" ]; then
+            pass "exempt, labelled no-ticket (the description says why)"
+          fi
+
+          ticket=""
+          if ticket_in "$TITLE"; then
+            pass "$ticket, named in the title"
+          fi
+          if ticket_in "$HEAD"; then
+            pass "$ticket, named in the branch"
+          fi
+          if ticket_in "$BODY"; then
+            pass "$ticket, named in the description"
+          fi
+
+          echo "ticket-link: no ticket named in the title, the branch or the description" >> "$GITHUB_STEP_SUMMARY"
+          echo "::error title=No linked ticket::This pull request into ${BASE} names no ticket. Claim the work in Plane first, then put the ticket's identifier (for example TAG-123) in the title, the branch name or the description. Work that truly has no ticket carries the label no-ticket and says why in its description."
+          exit 1
