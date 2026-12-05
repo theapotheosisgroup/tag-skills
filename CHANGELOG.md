@@ -22,6 +22,7 @@ All notable changes to this repository are documented here. The format follows [
 ### Changed
 
 - The Skills CLI is pinned at 1.9.0 (was 1.7.6).
+- Development dependencies moved off newly published advisories, with no change to what a skill ships: `tar` (through the Skills CLI, which still declares `^7`) is overridden to 8.1.3, and `cross-spawn` (through ESLint) moves to 7.1.2 in the lockfile.
 - The validator accepts the category layout, `tag-skill.json` and `NOTICE.md`, and checks links in every bundled Markdown file ([ADR 0003](docs/adr/0003-categories-and-tag-skill-metadata.md)).
 - Categories are TAG's service pillars (`finance`, `people`, `governance`) and every published skill is prefixed with its pillar instead of `tag-`; the validator rejects a prefix that differs from the skill's pillar directory ([ADR 0004](docs/adr/0004-pillar-categories-and-prefixes.md)). The `finance-core`, `controller` and `legal` profiles became `finance` and `governance`; `backoffice` is now the whole catalog.
 
