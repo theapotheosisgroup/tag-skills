@@ -141,3 +141,31 @@ jobs:
     uses: theapotheosisgroup/.github/.github/workflows/reusable-security.yml@605428cef3906d16913b49a697df33d61722f7d3 # main (no release yet)
     with:
       dependency-review: false
+
+  # The security result on the run's summary page, so a run shows it without opening a log. The
+  # shared `security` workflow's two jobs are the ones that block; this only reports their outcome
+  # (it holds no permission and reads nothing).
+  security-summary:
+    name: security summary
+    needs: [security]
+    if: always()
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions: {}
+    steps:
+      - name: Write the security result to the run summary
+        env:
+          RESULT: ${{ needs.security.result }}
+        run: |
+          {
+            echo "### Security checks (secrets and dependencies): ${RESULT}"
+            echo
+            echo "- \`security / secrets\`: gitleaks over the full git history. Any finding fails."
+            echo "- \`security / dependencies\`: OSV-Scanner over every lockfile. A known vulnerability, or a license outside the allowlist, fails; exceptions, each with its reason, are in \`osv-scanner.toml\`."
+            echo
+            if [ "$RESULT" = success ]; then
+              echo "Both passed: no secret in the history, no known vulnerability, no license outside the allowlist."
+            else
+              echo "Result: **${RESULT}**. Open the two \`security\` jobs of this run for what was found."
+            fi
+          } >> "$GITHUB_STEP_SUMMARY"

@@ -167,5 +167,6 @@ Start with [CONTRIBUTING.md](CONTRIBUTING.md) (forking and updating skills, nami
 | `links` | lychee, offline: relative links and anchors |
 | `codeowners` | GitHub's CODEOWNERS validation at the pull request head |
 | `security / secrets`, `security / dependencies` | The organization's [reusable security workflow](https://github.com/theapotheosisgroup/.github/blob/main/.github/workflows/reusable-security.yml): gitleaks over the full history; OSV-Scanner vulnerability and license policy over `package-lock.json`. `dependency-review` is off: private repository on the Team plan, without GitHub Code Security. |
+| `security summary` | Writes the outcome of the two `security` jobs to the run's summary page. It reports only; the two jobs above are the ones that block |
 
 Shared workflows are pinned to commit `605428cef3906d16913b49a697df33d61722f7d3` of `.github` `main`, because `.github` has no release tag yet. CI uses no live client credentials and performs no ledger operation.
