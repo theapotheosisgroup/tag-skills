@@ -4,6 +4,12 @@ All notable changes to the `tag-governance` package. The format follows [Keep a 
 
 ## [Unreleased]
 
+## [0.1.2]
+
+### Added
+
+- governance-data-room 0.1.0 (Foundation): build and keep the organization's own data room and company knowledge. The agent surveys the person's personal space and the organization's own workspace, decides which documents this company should have on file (a template for a small Quebec or Canadian company as guidance, with periods per kind, not a checklist), raises them as expectations (`expect`), brings the needed documents in and files each (`supply`, or the planned personal-space tool `documents_bring`), keeps only the facts of documents the data room does not need (knowledge only) and leaves out the rest, and reports what is missing and what to ask next. New capabilities: `aletia.organizations.read` and `tag.knowledge.read` (mapped), `tag.documents.personal.find` and `tag.documents.bring` (proposed, TAG's Documents service in tag-connectors). The tag-concierge package bundles it.
+
 ## [0.1.1]
 
 ### Added

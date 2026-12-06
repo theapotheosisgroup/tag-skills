@@ -73,8 +73,8 @@ async function addChangelogSection(root, name, version, body) {
 
 const AGENTS = ["tag-concierge", "tag-due-diligence"];
 
-/** An agent package's version in the tree, and its next patch release. @param {string} root @param {string} name */
-async function agentVersions(root, name) {
+/** A package's version in the tree, and its next patch release. @param {string} root @param {string} name */
+async function packageVersions(root, name) {
   const { version } = JSON.parse(await readFile(join(root, "packages", name, "plugin.json"), "utf8"));
   const [major, minor, patch] = version.split(".").map(Number);
   return { current: version, next: `${major}.${minor}.${patch + 1}` };
@@ -87,7 +87,7 @@ async function agentVersions(root, name) {
  */
 async function releaseAgents(root, version, body) {
   for (const name of AGENTS) {
-    const to = version === "patch" ? (await agentVersions(root, name)).next : version;
+    const to = version === "patch" ? (await packageVersions(root, name)).next : version;
     await editManifest(root, name, (m) => (m.version = to));
     await addChangelogSection(root, name, to, body);
   }
@@ -628,7 +628,7 @@ describe("release index and archives", () => {
       await addChangelogSection(root, "tag-knowledge", "0.1.2", "### Fixed\n\n- Search strategy wording.");
       // The agent packages bundle governance-search-strategy, so they must release with tag-knowledge.
       const alone = await plan(root, initial, LATER);
-      const versions = await Promise.all(AGENTS.map((name) => agentVersions(root, name)));
+      const versions = await Promise.all(AGENTS.map((name) => packageVersions(root, name)));
       assert.deepEqual(
         alone.errors,
         AGENTS.map(
@@ -646,12 +646,13 @@ describe("release index and archives", () => {
       assert.deepEqual((await plan(root, knowledge.index, LATER)).pending, []);
 
       await touch("governance-triage-nda");
-      await editManifest(root, "tag-governance", (m) => (m.version = "0.1.2"));
-      await addChangelogSection(root, "tag-governance", "0.1.2", "### Fixed\n\n- NDA triage wording.");
+      const governanceVersions = await packageVersions(root, "tag-governance");
+      await editManifest(root, "tag-governance", (m) => (m.version = governanceVersions.next));
+      await addChangelogSection(root, "tag-governance", governanceVersions.next, "### Fixed\n\n- NDA triage wording.");
       const governance = await plan(root, knowledge.index, LATER);
       assert.deepEqual(governance.errors, []);
       const entry = governance.releases[0].entry;
-      assert.equal(entry.tag, "tag-governance@0.1.2");
+      assert.equal(entry.tag, `tag-governance@${governanceVersions.next}`);
       assert.equal(entry.breaking, false);
       assert.deepEqual(entry.requires, { "tag-knowledge": "^0.1.1" });
       assert.deepEqual(entry.changes, ["fix: governance-triage-nda 0.1.0 -> 0.1.1"]);
@@ -686,8 +687,14 @@ describe("release index and archives", () => {
       await writeFile(metaPath, `${JSON.stringify(meta, null, 2)}\n`);
       const nda = join(root, "skills", "governance", "governance-triage-nda", "SKILL.md");
       await writeFile(nda, `${await readFile(nda, "utf8")}\nRequires the governance-search-strategy skill.\n`);
-      await editManifest(root, "tag-governance", (m) => (m.version = "0.1.2"));
-      await addChangelogSection(root, "tag-governance", "0.1.2", "### Changed\n\n- NDA triage uses search strategy.");
+      const governanceVersions = await packageVersions(root, "tag-governance");
+      await editManifest(root, "tag-governance", (m) => (m.version = governanceVersions.next));
+      await addChangelogSection(
+        root,
+        "tag-governance",
+        governanceVersions.next,
+        "### Changed\n\n- NDA triage uses search strategy.",
+      );
 
       const kept = await plan(root, knowledge.index, LATER);
       assert.deepEqual(kept.errors, []);
@@ -731,12 +738,13 @@ describe("release index and archives", () => {
       const nda = join(root, "skills", "governance", "governance-triage-nda", "SKILL.md");
       await writeFile(nda, `${await readFile(nda, "utf8")}\n`);
       await setSkillVersion(root, "skills/governance/governance-triage-nda", "0.1.1");
-      await editManifest(root, "tag-governance", (m) => (m.version = "0.1.2"));
-      await addChangelogSection(root, "tag-governance", "0.1.2", "### Fixed\n\n- NDA triage wording.");
+      const governanceVersions = await packageVersions(root, "tag-governance");
+      await editManifest(root, "tag-governance", (m) => (m.version = governanceVersions.next));
+      await addChangelogSection(root, "tag-governance", governanceVersions.next, "### Fixed\n\n- NDA triage wording.");
       const hotfix = await plan(root, rc.index, LATER);
       assert.deepEqual(hotfix.errors, []);
       const entry = hotfix.releases[0].entry;
-      assert.equal(entry.tag, "tag-governance@0.1.2");
+      assert.equal(entry.tag, `tag-governance@${governanceVersions.next}`);
       assert.equal(entry.breaking, false);
       assert.deepEqual(entry.requires, { "tag-knowledge": "^0.1.1" });
 
@@ -755,7 +763,7 @@ describe("release index and archives", () => {
       assert.ok(
         refused.errors.some(
           (e) =>
-            e.includes("tag-governance@0.1.2 is stable but needs tag-knowledge@0.2.0-rc.1") &&
+            e.includes(`tag-governance@${governanceVersions.next} is stable but needs tag-knowledge@0.2.0-rc.1`) &&
             e.includes("lacks governance-search-strategy") &&
             e.includes("release tag-knowledge stable first"),
         ),

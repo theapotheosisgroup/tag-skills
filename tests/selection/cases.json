@@ -100,6 +100,16 @@
       "request": "We received diligence requests from the buyer: find the documents in my drive and file each against its request",
       "audience": "client-finance",
       "expect": "governance-due-diligence"
+    },
+    {
+      "request": "Build our company's data room from the documents in my Google Drive and tell me what our company file is still missing",
+      "audience": "client-finance",
+      "expect": "governance-data-room"
+    },
+    {
+      "request": "Bring our incorporation papers, tax notices of assessment and GST/QST returns from my OneDrive into our organization's records",
+      "audience": "client-legal",
+      "expect": "governance-data-room"
     }
   ]
 }

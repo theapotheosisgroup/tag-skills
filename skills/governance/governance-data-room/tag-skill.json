@@ -1,0 +1,108 @@
+{
+  "name": "governance-data-room",
+  "version": "0.1.0",
+  "domain": "governance",
+  "priority": "P1",
+  "audiences": ["tag-operations", "client-finance", "client-legal"],
+  "invocation": "model",
+  "capabilities": [
+    {
+      "name": "aletia.organizations.read",
+      "required": true,
+      "use": "The person's organizations and each one's own workspace."
+    },
+    {
+      "name": "aletia.nexus.read",
+      "required": true,
+      "use": "The organization's workspace, the person's role and its Data room lens."
+    },
+    {
+      "name": "aletia.lens.read",
+      "required": true,
+      "use": "Expectations with their documents, by status or gaps."
+    },
+    { "name": "aletia.search", "required": false, "use": "Documents already in the workspace and their contents." },
+    { "name": "aletia.arc.read", "required": false, "use": "One request's history, claims and facts." },
+    { "name": "aletia.people.read", "required": false, "use": "Colleagues who can be asked for a document." },
+    {
+      "name": "tag.knowledge.read",
+      "required": false,
+      "use": "Company knowledge: facts, their source documents and, landing, the data room by section."
+    },
+    {
+      "name": "tag.documents.personal.find",
+      "required": false,
+      "use": "Proposed: list and find documents in the person's personal space."
+    },
+    {
+      "name": "tag.documents.bring",
+      "required": false,
+      "use": "Proposed: bring a document from the personal space into the workspace, after confirmation."
+    },
+    { "name": "aletia.expect.write", "required": false, "use": "Raise or refine expectations, after confirmation." },
+    {
+      "name": "aletia.supply.write",
+      "required": false,
+      "use": "Add documents to the workspace, filed against expectations, after confirmation."
+    },
+    {
+      "name": "aletia.mark.write",
+      "required": false,
+      "use": "Comment, answer, accept or waive; the interim knowledge-only note, after confirmation."
+    }
+  ],
+  "inputs": [
+    {
+      "name": "the signed-in person and their organization",
+      "required": true,
+      "source": "the client's OAuth sign-in through the TAG login; aletia.organizations.read"
+    },
+    {
+      "name": "documents in the person's personal space",
+      "required": false,
+      "source": "tag.documents.personal.find once connected; files the person attaches or a drive connected in their client"
+    },
+    {
+      "name": "what the company is and does",
+      "required": false,
+      "source": "tag.knowledge.read and the person, with references/data-room-template.md as guidance"
+    }
+  ],
+  "outputs": [
+    {
+      "name": "expectation table",
+      "format": "markdown",
+      "description": "Expectations by section with identifier, period, asked of, state and documents filed."
+    },
+    {
+      "name": "match table",
+      "format": "markdown",
+      "description": "Each document found with its triage outcome (needed, knowledge only, left out), its expectation or section, and why."
+    },
+    {
+      "name": "gap report",
+      "format": "markdown",
+      "description": "Missing documents, unconfirmed facts, conflicts and what to ask the person next."
+    },
+    {
+      "name": "confirmed writes",
+      "format": "text",
+      "description": "Raised, added, filed or marked items and their identifiers."
+    }
+  ],
+  "dependencies": {
+    "skills": ["governance-source-management", "governance-search-strategy"],
+    "runtime": []
+  },
+  "sideEffects": "authorized-write",
+  "review": {
+    "required": true,
+    "conditions": [
+      "The person confirms every expectation table, document brought in, filing and mark before aletia.expect.write, tag.documents.bring, aletia.supply.write or aletia.mark.write is called.",
+      "No document is brought in that the person has not seen; documents holding more than their section needs are flagged first.",
+      "Documents the data room does not need are not stored: knowledge only, or left where they are, and the person is told which.",
+      "Access is aletia's decision on every call; the skill never filters, grants or works around a refusal."
+    ]
+  },
+  "provenance": []
+}

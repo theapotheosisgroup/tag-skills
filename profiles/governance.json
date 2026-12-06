@@ -1,6 +1,6 @@
 {
   "name": "governance",
-  "description": "The Governance pillar: contract review, NDA triage, vendor checks, the knowledge skills (search strategy, source management, knowledge synthesis), task management, and the Concierge and due-diligence agent instructions.",
+  "description": "The Governance pillar: contract review, NDA triage, vendor checks, the knowledge skills (search strategy, source management, knowledge synthesis), task management, the organization's own data room, and the Concierge and due-diligence agent instructions.",
   "skills": [
     "governance-review-contract",
     "governance-triage-nda",
@@ -9,6 +9,7 @@
     "governance-source-management",
     "governance-knowledge-synthesis",
     "governance-task-management",
+    "governance-data-room",
     "governance-concierge",
     "governance-due-diligence"
   ]

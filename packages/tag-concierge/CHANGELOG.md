@@ -4,9 +4,15 @@ All notable changes to the `tag-concierge` package. The format follows [Keep a C
 
 ## [Unreleased]
 
+## [0.1.2]
+
+### Added
+
+- Bundles governance-data-room 0.1.0 from `tag-governance`: the organization's own data room and company knowledge (what to expect, bringing documents in from the personal space, triage, what is missing).
+
 ### Changed
 
-- governance-concierge 0.1.2: the Concierge is the person's front door. It keeps routine work (what is waiting on them, what was sent to them, where a document is, their skills), breaks specialist work into one piece per assistant and hands each to the matching assistant where the client allows sub-agents (in the TAG Harness, its finance, governance and knowledge assistants and the organization's own agents), else does it with the matching skill. Work for TAG or another organization goes only through the shared workspace as a request (`tag.request.ask`, the TAG connector's `ask` or `assistants`), never from one organization's Concierge to another's.
+- governance-concierge 0.1.2: the Concierge is the person's front door. It keeps routine work (what is waiting on them, what was sent to them, where a document is, their skills), breaks specialist work into one piece per assistant and hands each to the matching assistant where the client allows sub-agents (in the TAG Harness, its finance, governance and knowledge assistants and the organization's own agents), else does it with the matching skill. Work for TAG or another organization goes only through the shared workspace as a request (`tag.request.ask`, the TAG connector's `ask` or `assistants`), never from one organization's Concierge to another's. The organization's own data room or company records route to governance-data-room; a due-diligence request list between two parties still routes to tag-due-diligence.
 
 ## [0.1.1]
 
