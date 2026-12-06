@@ -4,6 +4,10 @@ All notable changes to this repository are documented here. The format follows [
 
 ## [Unreleased]
 
+### Changed
+
+- governance-data-room 0.1.1 (`tag-governance` 0.1.3, bundled in `tag-concierge` 0.1.3): uses aletia as it is. The data room is the back office's Data room package (client lens `Data room` over requests tagged `data-room`, request templates per document and period), applied to the organization's own workspace the way packages are; the skill raises requests from its templates and one-offs (`expect`), files every document against its request (`supply` with `fileTo`), never creates a lens, and drops `aletia.lens.write`. The `aletia.lens.write` registry entry now describes `lens` `save` as aletia serves it.
+
 ### Added
 
 - governance-data-room (TAG-original, `tag-governance` 0.1.2, bundled in `tag-concierge` 0.1.2): build and keep an organization's own data room and company knowledge from the person's personal space, through a lens the agent creates for the use case with the document kinds of the documents it expects, feeding the back office's data room index, with a Quebec data room template as guidance, triage that stores only needed documents and leaves the rest where they are (reporting the facts they hold), and a gap report. Capabilities `aletia.organizations.read`, `aletia.lens.write` and `tag.knowledge.read` (mapped) and `tag.documents.personal.find` and `tag.documents.bring` (proposed, TAG's Documents service in tag-connectors).

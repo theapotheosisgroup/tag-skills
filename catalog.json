@@ -301,7 +301,7 @@
       "name": "governance-data-room",
       "description": "Build and keep an organization's own data room and company knowledge in TAG - survey what the person has in their personal space and what is already in their organization's own workspace, decide which corporate, tax, financial, banking and contract documents to expect for this company (a template for a small Quebec or Canadian company as guidance, not a checklist), raise those expectations, bring the needed documents in and file each, leave out the documents the data room does not need and say which facts they hold, and report what is still missing and what to ask next. Use when asked to build, fill, organize or check our data room or company records, to upload or bring in our documents from Google Drive, OneDrive or a folder, or what our company file is missing. Not for a transaction's request list between two parties (governance-due-diligence).",
       "path": "skills/governance/governance-data-room",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "domain": "governance",
       "priority": "P1",
       "audiences": [
@@ -314,7 +314,6 @@
       "capabilities": [
         "aletia.organizations.read",
         "aletia.nexus.read",
-        "aletia.lens.write",
         "aletia.lens.read",
         "aletia.search",
         "aletia.arc.read",
@@ -330,7 +329,7 @@
         "governance-search-strategy"
       ],
       "provenance": [],
-      "contentHash": "sha256:5f45798a9bef255d40f381b72226572c268990db587d18f7f836b9d88140e177"
+      "contentHash": "sha256:a4e09f0b2e0743af1ffa5325e9253183e22809812290401f9209ba8b9d2033c3"
     },
     {
       "name": "governance-due-diligence",

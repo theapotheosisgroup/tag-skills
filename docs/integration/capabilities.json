@@ -105,7 +105,7 @@
       "status": "mapped",
       "owner": "aletia",
       "kind": "write",
-      "description": "Create a lens as the caller and attach it to a nexus (lens action save). A lens made for a use case with a document-kind filter (filter.documentKinds) attached to an organization's own workspace hands each matching document to the back office; that filter, attaching to the organization's own workspace and widening an existing lens's document kinds (lens update) are planned in aletia.",
+      "description": "Save a lens in the caller's primary organization and attach it to a nexus (lens action save; the operator side only): a filter over the nexus's requests (tags, category, obligor, approval, has a document) and a folder hierarchy by tag. A saved name is unique in the organization and a save with the same name and definition is a replay. A lens attached to a workspace hands each document filed against a request it selects to the back office (the lens hand-off).",
       "binding": {
         "server": "Aletia MCP (external server routed by tag-mcp)",
         "tool": "lens",
