@@ -1,0 +1,54 @@
+name: main-from-develop
+
+# MAIN IS UPDATED ONLY BY A RELEASE PULL REQUEST FROM DEVELOP. This check fails every pull request
+# into main whose head is not this repository's own develop branch: a feature branch, a fix, a
+# hotfix, or a fork's branch that happens to be called develop. Work goes into develop first and
+# reaches main with the next release pull request.
+#
+# Why: pull requests cut from develop were merged into main by mistake in three repositories
+# (2026-11 and 2026-12), and each took a revert to undo. The ruleset "main from develop" requires
+# this check on main, so the mistake cannot be merged again.
+#
+# The same file is in every TAG repository: change them together. It uses no action (so there is
+# nothing to pin), checks out no code, calls nothing outside GitHub and holds no token permission.
+# It reads the pull request from the event, through `env` and never inside the script.
+#
+# It runs from the pull request's merge ref, so a release pull request carries this file from
+# develop and the check reports on it before the file has ever reached main. A branch that lacks
+# the file, or removes it, reports nothing, and a required check that never reports blocks the
+# merge just as a failure does. `edited` is a trigger because retargeting a pull request onto main
+# is an edit.
+
+on:
+  pull_request:
+    types: [opened, reopened, synchronize, edited]
+    branches: [main]
+
+permissions: {}
+
+# No concurrency group, on purpose: a run takes seconds, and cancelling an older run would leave a
+# cancelled check beside the newest verdict.
+
+jobs:
+  main-from-develop:
+    name: main-from-develop
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: The pull request is a release, develop into main, from this repository
+        env:
+          BASE: ${{ github.event.pull_request.base.ref }}
+          HEAD: ${{ github.event.pull_request.head.ref }}
+          HEAD_REPO: ${{ github.event.pull_request.head.repo.full_name }}
+          REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+
+          if [ "$HEAD" = "develop" ] && [ "$HEAD_REPO" = "$REPO" ]; then
+            echo "main-from-develop: a release pull request, ${REPO} develop into ${BASE}" | tee -a "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+
+          echo "main-from-develop: refused, the head is ${HEAD_REPO:-a deleted repository}:${HEAD}, not ${REPO}:develop" >> "$GITHUB_STEP_SUMMARY"
+          echo "::error title=main is updated only by a release PR from develop::main is updated only by a release PR from develop. This pull request's head is ${HEAD_REPO:-a deleted repository}:${HEAD}. Retarget it onto develop (Edit, next to the title), and the change reaches main with the next release pull request."
+          exit 1
