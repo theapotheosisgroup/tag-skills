@@ -14,12 +14,12 @@
     {
       "name": "aletia.nexus.read",
       "required": true,
-      "use": "The organization's workspace, the person's role and the lenses attached to it."
+      "use": "The organization's workspace, the person's role and the lenses attached to it, with who created each when returned."
     },
     {
       "name": "aletia.lens.write",
       "required": false,
-      "use": "Create the data room lens with its document kinds and attach it to the organization's workspace, after confirmation."
+      "use": "Create the data room lens with the document kinds of the expected documents, attach it to the organization's workspace, and widen its kinds when a new needed kind is decided, after confirmation."
     },
     {
       "name": "aletia.lens.read",
@@ -32,7 +32,7 @@
     {
       "name": "tag.knowledge.read",
       "required": false,
-      "use": "Company knowledge: facts, their source documents and, landing, the data room by section."
+      "use": "Company knowledge: facts, their source documents and, landing, the data room index by section."
     },
     {
       "name": "tag.documents.personal.find",
@@ -49,11 +49,6 @@
       "name": "aletia.supply.write",
       "required": false,
       "use": "Add documents to the workspace, filed against expectations, after confirmation."
-    },
-    {
-      "name": "aletia.mark.write",
-      "required": false,
-      "use": "Comment, answer, accept or waive a request, after confirmation."
     }
   ],
   "inputs": [
@@ -92,7 +87,7 @@
     {
       "name": "confirmed writes",
       "format": "text",
-      "description": "Raised, added, filed or marked items and their identifiers."
+      "description": "The lens created or widened, and raised, added or filed items, with their identifiers."
     }
   ],
   "dependencies": {
@@ -103,7 +98,7 @@
   "review": {
     "required": true,
     "conditions": [
-      "The person confirms the data room lens and every expectation table, document brought in, filing and mark before aletia.lens.write, aletia.expect.write, tag.documents.bring, aletia.supply.write or aletia.mark.write is called; the skill never assumes or takes over a lens it did not make.",
+      "The person confirms the data room lens, any widening of its kinds, and every expectation table, document brought in and filing before aletia.lens.write, aletia.expect.write, tag.documents.bring or aletia.supply.write is called; the skill never assumes or takes over a lens it did not make, and asks before reusing one it cannot tell apart as its own.",
       "No document is brought in that the person has not seen; documents holding more than their section needs are flagged first.",
       "Documents the data room does not need are never stored: they are left where they are, and the person is told which useful facts they hold.",
       "Access is aletia's decision on every call; the skill never filters, grants or works around a refusal."

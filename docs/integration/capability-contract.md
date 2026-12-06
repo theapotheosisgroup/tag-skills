@@ -17,7 +17,7 @@ Skills name **logical capabilities**, not servers or URLs. [capabilities.json](c
 | `aletia.nexus.read` | mapped | read | aletia | Aletia MCP `nexus` |
 | `aletia.search` | mapped | read | aletia | Aletia MCP `search` |
 | `aletia.lens.read` | mapped | read | aletia | Aletia MCP `lens` |
-| `aletia.lens.write` | mapped | write | aletia | Aletia MCP `lens` `action: save` (`filter.documentKinds` and attaching to an organization's own workspace planned); requires review |
+| `aletia.lens.write` | mapped | write | aletia | Aletia MCP `lens` `action: save` (`filter.documentKinds`, attaching to an organization's own workspace and widening a lens's kinds planned); requires review |
 | `aletia.arc.read` | mapped | read | aletia | Aletia MCP `arc` |
 | `aletia.people.read` | mapped | read | aletia | Aletia MCP `people` |
 | `aletia.sends.read` | mapped | read | aletia | Aletia MCP `sends` |
@@ -25,7 +25,7 @@ Skills name **logical capabilities**, not servers or URLs. [capabilities.json](c
 | `aletia.supply.write` | mapped | write | aletia | Aletia MCP `supply`; requires review |
 | `aletia.mark.write` | mapped | write | aletia | Aletia MCP `mark`; requires review |
 | `aletia.organizations.read` | mapped | read | aletia | Aletia MCP `organizations` (each organization's own workspace) |
-| `tag.knowledge.read` | mapped | read | tag-mcp / tag-backoffice | TAG MCP `knowledge` (`facts`, `documents`; `dataroom` landing) |
+| `tag.knowledge.read` | mapped | read | tag-mcp / tag-backoffice | TAG MCP `knowledge` (`facts`, `documents`; `dataroom`, the data room index, landing) |
 | `tag.documents.personal.find` | proposed | read | tag-connectors | Documents service over OpenDAL; planned tool `documents_find` |
 | `tag.documents.bring` | proposed | write | tag-connectors, authorized by aletia | Documents service; planned tool `documents_bring`; requires review |
 | `tag.ledger.trial_balance.read` | proposed | read | tag-connectors via tag-mcp | |

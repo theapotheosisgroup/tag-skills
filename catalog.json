@@ -323,15 +323,14 @@
         "tag.documents.personal.find",
         "tag.documents.bring",
         "aletia.expect.write",
-        "aletia.supply.write",
-        "aletia.mark.write"
+        "aletia.supply.write"
       ],
       "dependencies": [
         "governance-source-management",
         "governance-search-strategy"
       ],
       "provenance": [],
-      "contentHash": "sha256:08b458ee1c9edbfea76d77e9e824cceddbaa77f5f5fcebb7ec9c4e1034f51a9b"
+      "contentHash": "sha256:ed196e70eacbf28fd64921f97ca935b76f3e3190e7bab19f238b708cebb5c1ee"
     },
     {
       "name": "governance-due-diligence",
