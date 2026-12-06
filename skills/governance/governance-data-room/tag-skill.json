@@ -14,7 +14,7 @@
     {
       "name": "aletia.nexus.read",
       "required": true,
-      "use": "The organization's workspace, the person's role and the lenses attached to it, with who created each when returned."
+      "use": "The organization's workspace, the person's role and the lenses attached to it."
     },
     {
       "name": "aletia.lens.write",
@@ -98,7 +98,7 @@
   "review": {
     "required": true,
     "conditions": [
-      "The person confirms the data room lens, any widening of its kinds, and every expectation table, document brought in and filing before aletia.lens.write, aletia.expect.write, tag.documents.bring or aletia.supply.write is called; the skill never assumes or takes over a lens it did not make, and asks before reusing one it cannot tell apart as its own.",
+      "The person confirms the data room lens, any widening of its kinds, and every expectation table, document brought in and filing before aletia.lens.write, aletia.expect.write, tag.documents.bring or aletia.supply.write is called; the organization has one data room lens, marked as made by this skill and reused whoever in the organization made it; the skill never assumes or takes over a lens without that marker and asks the person before using one.",
       "No document is brought in that the person has not seen; documents holding more than their section needs are flagged first.",
       "Documents the data room does not need are never stored: they are left where they are, and the person is told which useful facts they hold.",
       "Access is aletia's decision on every call; the skill never filters, grants or works around a refusal."
