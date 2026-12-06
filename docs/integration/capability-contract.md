@@ -17,12 +17,17 @@ Skills name **logical capabilities**, not servers or URLs. [capabilities.json](c
 | `aletia.nexus.read` | mapped | read | aletia | Aletia MCP `nexus` |
 | `aletia.search` | mapped | read | aletia | Aletia MCP `search` |
 | `aletia.lens.read` | mapped | read | aletia | Aletia MCP `lens` |
+| `aletia.lens.write` | mapped | write | aletia | Aletia MCP `lens` `action: save` (`filter.documentKinds`, attaching to an organization's own workspace and widening a lens's kinds planned); requires review |
 | `aletia.arc.read` | mapped | read | aletia | Aletia MCP `arc` |
 | `aletia.people.read` | mapped | read | aletia | Aletia MCP `people` |
 | `aletia.sends.read` | mapped | read | aletia | Aletia MCP `sends` |
 | `aletia.expect.write` | mapped | write | aletia | Aletia MCP `expect`; requires review |
 | `aletia.supply.write` | mapped | write | aletia | Aletia MCP `supply`; requires review |
 | `aletia.mark.write` | mapped | write | aletia | Aletia MCP `mark`; requires review |
+| `aletia.organizations.read` | mapped | read | aletia | Aletia MCP `organizations` (each organization's own workspace) |
+| `tag.knowledge.read` | mapped | read | tag-mcp / tag-backoffice | TAG MCP `knowledge` (`facts`, `documents`; `dataroom`, the data room index, landing) |
+| `tag.documents.personal.find` | proposed | read | tag-connectors | Documents service over OpenDAL; planned tool `documents_find` |
+| `tag.documents.bring` | proposed | write | tag-connectors, authorized by aletia | Documents service; planned tool `documents_bring`; requires review |
 | `tag.ledger.trial_balance.read` | proposed | read | tag-connectors via tag-mcp | |
 | `tag.ledger.chart_of_accounts.read` | proposed | read | tag-connectors via tag-mcp | |
 | `tag.ledger.transactions.read` | proposed | read | tag-connectors via tag-mcp | |
@@ -41,7 +46,7 @@ Skills name **logical capabilities**, not servers or URLs. [capabilities.json](c
 | `tag.signature.request` | proposed | write | to be decided | Requesting a signature is not signing |
 | `tag.communication.send` | proposed | write | tag-connectors | External delivery; requires review |
 
-The mapped bindings come from tag-backoffice `docs/mcp/tag-backoffice-mcp.md` at `d29c60451306d3c4abf1d6c1df0bbd2be353f096` (develop), except `aletia.lens.read`, `aletia.arc.read`, `aletia.people.read`, `aletia.sends.read`, `aletia.expect.write`, `aletia.supply.write` and `aletia.mark.write`, which come from aletia `docs/aletia-mcp.md` at `b83876e54a38311794f39adf5897dac8a9c0195f` (develop).
+The mapped bindings come from tag-backoffice `docs/mcp/tag-backoffice-mcp.md` at `d29c60451306d3c4abf1d6c1df0bbd2be353f096` (develop), except `aletia.lens.read`, `aletia.arc.read`, `aletia.people.read`, `aletia.sends.read`, `aletia.expect.write`, `aletia.supply.write` and `aletia.mark.write`, which come from aletia `docs/aletia-mcp.md` at `b83876e54a38311794f39adf5897dac8a9c0195f` (develop); `aletia.organizations.read` and `aletia.lens.write` come from aletia `src/lib/mcp/aletia/tool-organizations.ts` and `tool-lens.ts` at `a1cbcd502c315830e9891fbef3839e24a08532c0` (develop), and `tag.knowledge.read` from tag-mcp `docs/tag-mcp.md` at `559e9006d3e5988cfb358c26e5817809fcebca6e` (develop).
 
 ## Rules the validator enforces
 

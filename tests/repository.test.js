@@ -59,10 +59,11 @@ const FINANCE = [
   "finance-validate-data",
   "finance-variance-analysis",
 ];
-/** TAG-original skills: the agent instructions of the agent packages (ADR 0006). No upstream. */
-const ORIGINAL = ["governance-concierge", "governance-due-diligence"];
+/** TAG-original skills: the agent instructions of the agent packages (ADR 0006) and the data room workflow. No upstream. */
+const ORIGINAL = ["governance-concierge", "governance-data-room", "governance-due-diligence"];
 const GOVERNANCE = [
   "governance-concierge",
+  "governance-data-room",
   "governance-due-diligence",
   "governance-knowledge-synthesis",
   "governance-review-contract",
@@ -87,7 +88,7 @@ const REMOVED = [
 ];
 
 describe("committed repository", () => {
-  test("ships exactly the 16 back-office forks and the 2 TAG-original agent skills, each prefixed with its pillar", async () => {
+  test("ships exactly the 16 back-office forks and the 3 TAG-original skills, each prefixed with its pillar", async () => {
     const { skills } = await loadRepository(repo);
     assert.deepEqual(skills.map((s) => s.name).sort(), ALL);
     assert.equal(ALL.filter((name) => !ORIGINAL.includes(name)).length, 16);
@@ -227,11 +228,11 @@ describe("catalog", () => {
     assert.equal(first, second);
     assert.equal(first, await readFile(join(repo, "catalog.json"), "utf8"));
   });
-  test("the catalog matches its schema and lists 18 skills and 3 profiles", async () => {
+  test("the catalog matches its schema and lists 19 skills and 3 profiles", async () => {
     const catalog = JSON.parse(await readFile(join(repo, "catalog.json"), "utf8"));
     const schemas = await loadSchemas(repo);
     assert.ok(schemas.catalog(catalog), JSON.stringify(schemas.catalog.errors));
-    assert.equal(catalog.skills.length, 18);
+    assert.equal(catalog.skills.length, 19);
     assert.deepEqual(
       catalog.profiles.map((/** @type {{ name: string }} */ p) => p.name),
       ["backoffice", "finance", "governance"],

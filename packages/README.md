@@ -19,9 +19,9 @@ Tiers are cumulative: Structure includes every Foundation skill, Turnkey every s
 | Package | Foundation | Structure adds | Turnkey adds |
 | --- | --- | --- | --- |
 | `tag-finance` | finance-financial-statements, finance-journal-entry-prep, finance-reconciliation | finance-close-management, finance-variance-analysis | finance-audit-evidence, finance-build-dashboard, finance-explore-data, finance-validate-data |
-| `tag-governance` (requires `tag-knowledge`) | governance-task-management | governance-triage-nda, governance-vendor-check | governance-review-contract |
+| `tag-governance` (requires `tag-knowledge`) | governance-task-management, governance-data-room | governance-triage-nda, governance-vendor-check | governance-review-contract |
 | `tag-knowledge` (every pillar) | governance-knowledge-synthesis, governance-search-strategy, governance-source-management | | |
-| `tag-concierge` (agent) | governance-concierge, governance-knowledge-synthesis, governance-search-strategy, governance-source-management, governance-task-management | | |
+| `tag-concierge` (agent) | governance-concierge, governance-data-room, governance-knowledge-synthesis, governance-search-strategy, governance-source-management, governance-task-management | | |
 | `tag-due-diligence` (agent) | governance-due-diligence, governance-knowledge-synthesis, governance-search-strategy, governance-source-management, governance-task-management | | |
 
 A tier is descriptive plan metadata and gates nothing: every skill is installable and available, and neither a package nor a harness or client filters skills by tier. Whether a person or an organization may use something is aletia's check, on every tool call.

@@ -101,6 +101,19 @@
       }
     },
     {
+      "name": "aletia.lens.write",
+      "status": "mapped",
+      "owner": "aletia",
+      "kind": "write",
+      "description": "Create a lens as the caller and attach it to a nexus (lens action save). A lens made for a use case with a document-kind filter (filter.documentKinds) attached to an organization's own workspace hands each matching document to the back office; that filter, attaching to the organization's own workspace and widening an existing lens's document kinds (lens update) are planned in aletia.",
+      "binding": {
+        "server": "Aletia MCP (external server routed by tag-mcp)",
+        "tool": "lens",
+        "reference": "aletia develop@a1cbcd502c315830e9891fbef3839e24a08532c0 src/lib/mcp/aletia/tool-lens.ts"
+      },
+      "requiresReview": true
+    },
+    {
       "name": "aletia.arc.read",
       "status": "mapped",
       "owner": "aletia",
@@ -173,6 +186,45 @@
         "tool": "mark",
         "reference": "aletia develop@b83876e54a38311794f39adf5897dac8a9c0195f docs/aletia-mcp.md"
       },
+      "requiresReview": true
+    },
+    {
+      "name": "aletia.organizations.read",
+      "status": "mapped",
+      "owner": "aletia",
+      "kind": "read",
+      "description": "The organizations the caller belongs to, the caller's role in each, which is primary, and each one's own workspace (its nexus id, null until made).",
+      "binding": {
+        "server": "Aletia MCP (external server routed by tag-mcp)",
+        "tool": "organizations",
+        "reference": "aletia develop@a1cbcd502c315830e9891fbef3839e24a08532c0 src/lib/mcp/aletia/tool-organizations.ts"
+      }
+    },
+    {
+      "name": "tag.knowledge.read",
+      "status": "mapped",
+      "owner": "tag-mcp / tag-backoffice",
+      "kind": "read",
+      "description": "An organization's company knowledge read as the caller: the important facts kept (value, period, status, confidence, a citation per source document), what is not on file, and the documents the facts were read from. The back office's data room index (documents filed in standard sections, empty sections showing what is missing; documents reach it through a lens made for the data room) is landing as action dataroom.",
+      "binding": {
+        "server": "TAG MCP (tag-mcp)",
+        "tool": "knowledge",
+        "reference": "tag-mcp develop@559e9006d3e5988cfb358c26e5817809fcebca6e docs/tag-mcp.md"
+      }
+    },
+    {
+      "name": "tag.documents.personal.find",
+      "status": "proposed",
+      "owner": "tag-connectors (Documents service over OpenDAL)",
+      "kind": "read",
+      "description": "List and find documents in the caller's personal space (TAG storage root or the caller's own connected storage such as Google Drive or OneDrive), read as the caller. Planned tool documents_find; OpenDAL stays internal and is never a raw file tool."
+    },
+    {
+      "name": "tag.documents.bring",
+      "status": "proposed",
+      "owner": "tag-connectors (Documents service over OpenDAL), authorized by aletia",
+      "kind": "write",
+      "description": "Bring a document from the caller's personal space into a workspace as the caller (an upload into aletia through its supply path), optionally filed against a request. Planned tool documents_bring; aletia decides access on every call.",
       "requiresReview": true
     },
     {
