@@ -17,7 +17,7 @@ Skills name **logical capabilities**, not servers or URLs. [capabilities.json](c
 | `aletia.nexus.read` | mapped | read | aletia | Aletia MCP `nexus` |
 | `aletia.search` | mapped | read | aletia | Aletia MCP `search` |
 | `aletia.lens.read` | mapped | read | aletia | Aletia MCP `lens` |
-| `aletia.lens.write` | mapped | write | aletia | Aletia MCP `lens` `action: save` (`filter.documentKinds`, attaching to an organization's own workspace and widening a lens's kinds planned); requires review |
+| `aletia.lens.write` | mapped | write | aletia | Aletia MCP `lens` `action: save` (operator side, a tag and category filter over requests); requires review |
 | `aletia.arc.read` | mapped | read | aletia | Aletia MCP `arc` |
 | `aletia.people.read` | mapped | read | aletia | Aletia MCP `people` |
 | `aletia.sends.read` | mapped | read | aletia | Aletia MCP `sends` |

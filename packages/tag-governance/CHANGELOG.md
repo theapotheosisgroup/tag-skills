@@ -4,6 +4,12 @@ All notable changes to the `tag-governance` package. The format follows [Keep a 
 
 ## [Unreleased]
 
+## [0.2.0]
+
+### Changed
+
+- governance-data-room 0.2.0: the data room is the back office's Data room package (a Deliverable, like Books: a client lens `Data room` selecting the requests tagged `data-room`, one folder per section, and request templates per document and period), applied to the organization's own workspace the way packages are; the skill never creates, saves or attaches a lens, and drops `aletia.lens.write` and the planned `filter.documentKinds`. It raises requests from the package's templates (`expect` `apply_template`), adapting them (skipping what does not apply, adding one-offs tagged `data-room` and their section), files every document against its request (`supply` with `fileTo`, and `nexusId` the organization's own workspace), and lets aletia's existing lens hand-off send filed documents to the back office. With no package applied, it surveys and drafts but raises and files nothing.
+
 ## [0.1.2]
 
 ### Added

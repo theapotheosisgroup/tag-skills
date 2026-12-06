@@ -1,8 +1,8 @@
 # Data room template: a small Canadian company in Quebec
 
-Guidance for step 3 of the procedure, not a checklist. Start from the company's own facts: keep what applies, drop what does not, add what this company needs, and ask the person when a fact that decides it is not on file. Each line you keep becomes one expectation (or one per period), with a priority and a person asked.
+Guidance for step 3 of the procedure, beside the Data room package's templates, not a checklist. Start from the company's own facts: keep what applies, drop what does not, add what this company needs, and ask the person when a fact that decides it is not on file. Each line you keep becomes one request (or one per period): raised from the package's template when it has one, else a one-off tagged `data-room` and its section's tag, with a priority and a person asked.
 
-The sections follow the back office's data room taxonomy for a Quebec company (`dataroom_qc@1`), so a document filed against one of these expectations lands in the same section of the data room.
+The sections follow the back office's data room taxonomy for a Quebec company (`dataroom_qc@1`), so a document filed against one of these requests lands in the same section of the data room.
 
 ## Periods
 

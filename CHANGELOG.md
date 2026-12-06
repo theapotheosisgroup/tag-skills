@@ -22,6 +22,7 @@ All notable changes to this repository are documented here. The format follows [
 
 ### Changed
 
+- governance-data-room 0.2.0 (`tag-governance` 0.2.0, bundled in `tag-concierge` 0.2.0): uses aletia as it is. The data room is the back office's Data room package (client lens `Data room` over requests tagged `data-room`, request templates per document and period), applied to the organization's own workspace the way packages are; the skill raises requests from its templates and one-offs (`expect`), files every document against its request (`supply` with `fileTo`), never creates a lens, and drops `aletia.lens.write`. The `aletia.lens.write` registry entry now describes `lens` `save` as aletia serves it.
 - The Skills CLI is pinned at 1.9.0 (was 1.7.6).
 - Development dependencies moved off newly published advisories, with no change to what a skill ships: `tar` (through the Skills CLI, which still declares `^7`) is overridden to 8.1.3, and `cross-spawn` (through ESLint) moves to 7.1.2 in the lockfile.
 - The validator accepts the category layout, `tag-skill.json` and `NOTICE.md`, and checks links in every bundled Markdown file ([ADR 0003](docs/adr/0003-categories-and-tag-skill-metadata.md)).

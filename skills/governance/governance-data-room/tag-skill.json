@@ -1,6 +1,6 @@
 {
   "name": "governance-data-room",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "domain": "governance",
   "priority": "P1",
   "audiences": ["tag-operations", "client-finance", "client-legal"],
@@ -14,21 +14,28 @@
     {
       "name": "aletia.nexus.read",
       "required": true,
-      "use": "The organization's workspace, the person's role and the lenses attached to it."
-    },
-    {
-      "name": "aletia.lens.write",
-      "required": false,
-      "use": "Create the data room lens with the document kinds of the expected documents, attach it to the organization's workspace, and widen its kinds when a new needed kind is decided, after confirmation."
+      "use": "The organization's workspace, the person's role, and the Data room lens and request templates the Data room package attached to it."
     },
     {
       "name": "aletia.lens.read",
       "required": true,
-      "use": "Expectations with their documents, by status or gaps."
+      "use": "The data room's requests by section through the Data room lens, with their documents, by status or gaps."
     },
-    { "name": "aletia.search", "required": false, "use": "Documents already in the workspace and their contents." },
-    { "name": "aletia.arc.read", "required": false, "use": "One request's history, claims and facts." },
-    { "name": "aletia.people.read", "required": false, "use": "Colleagues who can be asked for a document." },
+    {
+      "name": "aletia.search",
+      "required": false,
+      "use": "Documents already in the workspace and their contents."
+    },
+    {
+      "name": "aletia.arc.read",
+      "required": false,
+      "use": "One request's history, claims and facts."
+    },
+    {
+      "name": "aletia.people.read",
+      "required": false,
+      "use": "Colleagues who can be asked for a document."
+    },
     {
       "name": "tag.knowledge.read",
       "required": false,
@@ -42,13 +49,17 @@
     {
       "name": "tag.documents.bring",
       "required": false,
-      "use": "Proposed: bring a document from the personal space into the workspace, after confirmation."
+      "use": "Proposed: bring a document from the personal space into the workspace, filed against its request, after confirmation."
     },
-    { "name": "aletia.expect.write", "required": false, "use": "Raise or refine expectations, after confirmation." },
+    {
+      "name": "aletia.expect.write",
+      "required": false,
+      "use": "Raise requests from the Data room package's templates (apply_template) and one-off requests tagged data-room and their section, or refine one, after confirmation."
+    },
     {
       "name": "aletia.supply.write",
       "required": false,
-      "use": "Add documents to the workspace, filed against expectations, after confirmation."
+      "use": "Add documents to the organization's own workspace, each filed against its request (fileTo), after confirmation."
     }
   ],
   "inputs": [
@@ -70,14 +81,14 @@
   ],
   "outputs": [
     {
-      "name": "expectation table",
+      "name": "request table",
       "format": "markdown",
-      "description": "Expectations by section with identifier, period, asked of, state and documents filed."
+      "description": "Requests by section with identifier, template or one-off, period, asked of, state and documents filed."
     },
     {
       "name": "match table",
       "format": "markdown",
-      "description": "Each document found with its triage outcome (needed, knowledge only, left out), its expectation or section, and why."
+      "description": "Each document found with its triage outcome (needed, knowledge only, left out), its request or section, and why."
     },
     {
       "name": "gap report",
@@ -87,7 +98,7 @@
     {
       "name": "confirmed writes",
       "format": "text",
-      "description": "The lens created or widened, and raised, added or filed items, with their identifiers."
+      "description": "Raised requests and added or filed documents, with their identifiers."
     }
   ],
   "dependencies": {
@@ -98,7 +109,8 @@
   "review": {
     "required": true,
     "conditions": [
-      "The person confirms the data room lens, any widening of its kinds, and every expectation table, document brought in and filing before aletia.lens.write, aletia.expect.write, tag.documents.bring or aletia.supply.write is called; the organization has one data room lens, marked as made by this skill and reused whoever in the organization made it; the skill never assumes or takes over a lens without that marker and asks the person before using one.",
+      "The person confirms every request table, document brought in and filing before aletia.expect.write, tag.documents.bring or aletia.supply.write is called; the Data room lens and templates come only from the Data room package applied to the organization's own workspace, and the skill never creates, saves, changes or attaches a lens.",
+      "Every document brought in is filed against a request the Data room lens selects (a one-off tagged data-room and its section when no request fits); nothing is added unfiled, and nothing is raised or filed while the package is not applied.",
       "No document is brought in that the person has not seen; documents holding more than their section needs are flagged first.",
       "Documents the data room does not need are never stored: they are left where they are, and the person is told which useful facts they hold.",
       "Access is aletia's decision on every call; the skill never filters, grants or works around a refusal."

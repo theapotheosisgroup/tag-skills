@@ -77,7 +77,7 @@ const AGENTS = ["tag-concierge", "tag-due-diligence"];
 async function packageVersions(root, name) {
   const { version } = JSON.parse(await readFile(join(root, "packages", name, "plugin.json"), "utf8"));
   const [major, minor, patch] = version.split(".").map(Number);
-  return { current: version, next: `${major}.${minor}.${patch + 1}` };
+  return { current: version, next: `${major}.${minor}.${patch + 1}`, breaking: `${major}.${minor + 1}.0` };
 }
 
 /**
@@ -709,8 +709,13 @@ describe("release index and archives", () => {
         refused.errors.join("\n"),
       );
 
-      await editManifest(root, "tag-governance", (m) => (m.version = "0.2.0"));
-      await addChangelogSection(root, "tag-governance", "0.2.0", "### Changed\n\n- NDA triage uses search strategy.");
+      await editManifest(root, "tag-governance", (m) => (m.version = governanceVersions.breaking));
+      await addChangelogSection(
+        root,
+        "tag-governance",
+        governanceVersions.breaking,
+        "### Changed\n\n- NDA triage uses search strategy.",
+      );
       const released = await plan(root, index, LATER);
       assert.deepEqual(released.errors, []);
       const entry = released.releases[0].entry;

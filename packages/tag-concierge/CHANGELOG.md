@@ -4,6 +4,12 @@ All notable changes to the `tag-concierge` package. The format follows [Keep a C
 
 ## [Unreleased]
 
+## [0.2.0]
+
+### Changed
+
+- Bundles governance-data-room 0.2.0 from `tag-governance` 0.2.0: the data room is the back office's Data room package applied to the organization's own workspace; the skill raises requests from its templates, files every document against its request, and never creates a lens.
+
 ## [0.1.2]
 
 ### Added
