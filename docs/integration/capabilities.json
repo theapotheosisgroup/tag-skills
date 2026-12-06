@@ -205,7 +205,7 @@
       "status": "mapped",
       "owner": "tag-mcp / tag-backoffice",
       "kind": "read",
-      "description": "An organization's company knowledge read as the caller: the important facts kept (value, period, status, confidence, a citation per source document), what is not on file, and the documents the facts were read from. The back office's data room index (documents filed in standard sections, empty sections showing what is missing; documents reach it through a lens made for the data room) is landing as action dataroom.",
+      "description": "An organization's company knowledge read as the caller: the important facts kept (value, period, status, confidence, a citation per source document), what is not on file, and the documents the facts were read from. The back office's data room index (documents filed in standard sections, empty sections showing what is missing; documents reach it through the Data room package's lens) is landing as action dataroom.",
       "binding": {
         "server": "TAG MCP (tag-mcp)",
         "tool": "knowledge",
