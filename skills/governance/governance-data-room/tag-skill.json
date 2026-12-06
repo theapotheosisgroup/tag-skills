@@ -48,7 +48,7 @@
     {
       "name": "aletia.mark.write",
       "required": false,
-      "use": "Comment, answer, accept or waive; the interim knowledge-only note, after confirmation."
+      "use": "Comment, answer, accept or waive a request, after confirmation."
     }
   ],
   "inputs": [
@@ -100,7 +100,7 @@
     "conditions": [
       "The person confirms every expectation table, document brought in, filing and mark before aletia.expect.write, tag.documents.bring, aletia.supply.write or aletia.mark.write is called.",
       "No document is brought in that the person has not seen; documents holding more than their section needs are flagged first.",
-      "Documents the data room does not need are not stored: knowledge only, or left where they are, and the person is told which.",
+      "Documents the data room does not need are never stored: they are left where they are, and the person is told which useful facts they hold.",
       "Access is aletia's decision on every call; the skill never filters, grants or works around a refusal."
     ]
   },
