@@ -314,6 +314,7 @@
       "capabilities": [
         "aletia.organizations.read",
         "aletia.nexus.read",
+        "aletia.lens.write",
         "aletia.lens.read",
         "aletia.search",
         "aletia.arc.read",
@@ -330,7 +331,7 @@
         "governance-search-strategy"
       ],
       "provenance": [],
-      "contentHash": "sha256:533b6492bf6c0144208d41c25a6a6a58b166eba4eb2c87866138de42800db9fb"
+      "contentHash": "sha256:08b458ee1c9edbfea76d77e9e824cceddbaa77f5f5fcebb7ec9c4e1034f51a9b"
     },
     {
       "name": "governance-due-diligence",

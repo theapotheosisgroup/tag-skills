@@ -101,6 +101,19 @@
       }
     },
     {
+      "name": "aletia.lens.write",
+      "status": "mapped",
+      "owner": "aletia",
+      "kind": "write",
+      "description": "Create a lens as the caller and attach it to a nexus (lens action save). A lens made for a use case with a document-kind filter (filter.documentKinds) attached to an organization's own workspace hands each matching document to the back office; that filter and attaching to the organization's own workspace are planned in aletia.",
+      "binding": {
+        "server": "Aletia MCP (external server routed by tag-mcp)",
+        "tool": "lens",
+        "reference": "aletia develop@a1cbcd502c315830e9891fbef3839e24a08532c0 src/lib/mcp/aletia/tool-lens.ts"
+      },
+      "requiresReview": true
+    },
+    {
       "name": "aletia.arc.read",
       "status": "mapped",
       "owner": "aletia",

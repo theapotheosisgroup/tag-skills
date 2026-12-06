@@ -8,7 +8,7 @@ All notable changes to the `tag-concierge` package. The format follows [Keep a C
 
 ### Added
 
-- Bundles governance-data-room 0.1.0 from `tag-governance`: the organization's own data room and company knowledge (what to expect, bringing documents in from the personal space, triage, what is missing).
+- Bundles governance-data-room 0.1.0 from `tag-governance`: the organization's own data room and company knowledge (a lens made for the use case, what to expect, bringing documents in from the personal space, triage, what is missing).
 
 ### Changed
 
