@@ -1,6 +1,6 @@
 {
   "name": "governance-data-room",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "domain": "governance",
   "priority": "P1",
   "audiences": ["tag-operations", "client-finance", "client-legal"],

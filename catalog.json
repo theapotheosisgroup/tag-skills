@@ -301,7 +301,7 @@
       "name": "governance-data-room",
       "description": "Build and keep an organization's own data room and company knowledge in TAG - survey what the person has in their personal space and what is already in their organization's own workspace, decide which corporate, tax, financial, banking and contract documents to expect for this company (a template for a small Quebec or Canadian company as guidance, not a checklist), raise those expectations, bring the needed documents in and file each, leave out the documents the data room does not need and say which facts they hold, and report what is still missing and what to ask next. Use when asked to build, fill, organize or check our data room or company records, to upload or bring in our documents from Google Drive, OneDrive or a folder, or what our company file is missing. Not for a transaction's request list between two parties (governance-due-diligence).",
       "path": "skills/governance/governance-data-room",
-      "version": "0.1.1",
+      "version": "0.2.0",
       "domain": "governance",
       "priority": "P1",
       "audiences": [
@@ -329,7 +329,7 @@
         "governance-search-strategy"
       ],
       "provenance": [],
-      "contentHash": "sha256:dac9d6478836e6cb81d554a67c2fa3b5c20cc5c7122f5a39d7dd79b8d0b68860"
+      "contentHash": "sha256:37a559211328f23faebcf004d0d2294d722121e9e0e3b7a25696690abf89704f"
     },
     {
       "name": "governance-due-diligence",

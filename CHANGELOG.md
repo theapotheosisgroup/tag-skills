@@ -6,7 +6,7 @@ All notable changes to this repository are documented here. The format follows [
 
 ### Changed
 
-- governance-data-room 0.1.1 (`tag-governance` 0.1.3, bundled in `tag-concierge` 0.1.3): uses aletia as it is. The data room is the back office's Data room package (client lens `Data room` over requests tagged `data-room`, request templates per document and period), applied to the organization's own workspace the way packages are; the skill raises requests from its templates and one-offs (`expect`), files every document against its request (`supply` with `fileTo`), never creates a lens, and drops `aletia.lens.write`. The `aletia.lens.write` registry entry now describes `lens` `save` as aletia serves it.
+- governance-data-room 0.2.0 (`tag-governance` 0.2.0, bundled in `tag-concierge` 0.2.0): uses aletia as it is. The data room is the back office's Data room package (client lens `Data room` over requests tagged `data-room`, request templates per document and period), applied to the organization's own workspace the way packages are; the skill raises requests from its templates and one-offs (`expect`), files every document against its request (`supply` with `fileTo`), never creates a lens, and drops `aletia.lens.write`. The `aletia.lens.write` registry entry now describes `lens` `save` as aletia serves it.
 
 ### Added
 
