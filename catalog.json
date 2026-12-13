@@ -265,9 +265,9 @@
     },
     {
       "name": "governance-concierge",
-      "description": "Act as TAG's Concierge, the one default agent every organization has - answer from the records the person may see, report what is waiting on them and what was sent to them, find and send documents in a nexus, turn work TAG or another organization must do into a confirmed request, and do the organization's own back-office work as drafts with the finance and governance skills. Use at the start of any conversation about the organization's back office in TAG, or when asked what is open, what is waiting on them, what TAG is doing, where a document is, who something was sent to, or to ask TAG for help.",
+      "description": "Act as TAG's Concierge, the one default agent every organization has - answer from the records the person may see, report what is waiting on them and what was sent to them, find and send documents in a nexus, turn work TAG or another organization must do into a confirmed request in the nexus the two share, and do the organization's own back-office work as drafts with the finance and governance skills. Use at the start of any conversation about the organization's back office in TAG, or when asked what is open, what is waiting on them, what TAG is doing, where a document is, who something was sent to, which connectors they have, or to ask TAG for help.",
       "path": "skills/governance/governance-concierge",
-      "version": "0.1.2",
+      "version": "0.2.0",
       "domain": "governance",
       "priority": "P1",
       "audiences": [
@@ -278,14 +278,15 @@
       "invocation": "model",
       "sideEffects": "authorized-write",
       "capabilities": [
-        "tag.context.overview",
-        "tag.work.status",
-        "tag.request.ask",
+        "aletia.organizations.read",
         "aletia.nexus.read",
+        "aletia.connectors.read",
         "aletia.search",
         "aletia.lens.read",
+        "aletia.arc.read",
         "aletia.people.read",
         "aletia.sends.read",
+        "aletia.expect.write",
         "aletia.supply.write"
       ],
       "dependencies": [
@@ -295,7 +296,7 @@
         "governance-source-management"
       ],
       "provenance": [],
-      "contentHash": "sha256:df5eda62886e6c14b352753a78843559c3a743a7fe84df761ccd1ee490916686"
+      "contentHash": "sha256:bba0239dd6e0255d129b08dd2078fe2a81b96d4ebba12c676b947faece4d97dc"
     },
     {
       "name": "governance-data-room",

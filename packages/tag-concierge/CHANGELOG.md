@@ -4,6 +4,12 @@ All notable changes to the `tag-concierge` package. The format follows [Keep a C
 
 ## [Unreleased]
 
+## [0.3.0]
+
+### Changed
+
+- governance-concierge 0.2.0 names only the tools a TAG Harness chat holds: the Aletia MCP tools and the organization's own connectors. It no longer uses the TAG Back Office tools `tag_overview`, `work_status` and `ask_tag` (`tag.context.overview`, `tag.work.status`, `tag.request.ask`). It orients with `organizations` and `nexus` (`aletia.organizations.read`, now required, and `aletia.nexus.read`), reads what is open and what TAG is doing with `lens` and `arc`, lists the organization's connectors with `connectors` (`aletia.connectors.read`, new in the capability registry) and uses their tools where the client offers them, and asks TAG or another organization for work by raising a confirmed request with `expect` (`aletia.expect.write`) in the nexus the two share. Where a skill it uses names a tool the conversation does not hold, it reads the same records with an Aletia tool or says what cannot be read.
+
 ## [0.2.0]
 
 ### Changed

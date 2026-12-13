@@ -1,30 +1,25 @@
 {
   "name": "governance-concierge",
-  "version": "0.1.2",
+  "version": "0.2.0",
   "domain": "governance",
   "priority": "P1",
   "audiences": ["tag-operations", "client-finance", "client-legal"],
   "invocation": "model",
   "capabilities": [
     {
-      "name": "tag.context.overview",
+      "name": "aletia.organizations.read",
       "required": true,
-      "use": "Nexuses, the person's role, TAG invited, expectation summary."
-    },
-    {
-      "name": "tag.work.status",
-      "required": false,
-      "use": "State and outcome of TAG work."
-    },
-    {
-      "name": "tag.request.ask",
-      "required": false,
-      "use": "File a confirmed request for TAG's side."
+      "use": "The person's organizations, role in each and each one's own workspace."
     },
     {
       "name": "aletia.nexus.read",
       "required": true,
-      "use": "Parties, people, role and lenses of a nexus."
+      "use": "Parties (TAG among them where invited), people, role and lenses of a nexus."
+    },
+    {
+      "name": "aletia.connectors.read",
+      "required": false,
+      "use": "The organization's connectors, their sign-in state and tool prefix."
     },
     {
       "name": "aletia.search",
@@ -34,17 +29,27 @@
     {
       "name": "aletia.lens.read",
       "required": false,
-      "use": "Expectations with their documents, by status or gaps."
+      "use": "Requests with their documents, by status, obligor or gaps."
+    },
+    {
+      "name": "aletia.arc.read",
+      "required": false,
+      "use": "One request's mark chain and where it stands."
     },
     {
       "name": "aletia.people.read",
       "required": false,
-      "use": "Recipients the person can send to."
+      "use": "Recipients the person can send to or ask."
     },
     {
       "name": "aletia.sends.read",
       "required": false,
       "use": "Documents sent and requests asked by name."
+    },
+    {
+      "name": "aletia.expect.write",
+      "required": false,
+      "use": "Raise a confirmed request for TAG or another organization in the nexus the two share."
     },
     {
       "name": "aletia.supply.write",
@@ -56,7 +61,7 @@
     {
       "name": "the signed-in person and their nexuses",
       "required": true,
-      "source": "the client's OAuth sign-in through the TAG login; tag.context.overview"
+      "source": "the client's OAuth sign-in through the TAG login; aletia.organizations.read"
     },
     {
       "name": "the person's question or request",
@@ -99,7 +104,7 @@
   "review": {
     "required": true,
     "conditions": [
-      "The person confirms the exact text, recipient and nexus before tag.request.ask or aletia.supply.write is called.",
+      "The person confirms the exact text, recipient and nexus before aletia.expect.write or aletia.supply.write is called.",
       "Access is aletia's decision on every call; the skill never filters, grants or works around a refusal."
     ]
   },
