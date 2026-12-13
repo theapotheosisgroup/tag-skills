@@ -201,6 +201,18 @@
       }
     },
     {
+      "name": "aletia.connectors.read",
+      "status": "mapped",
+      "owner": "aletia",
+      "kind": "read",
+      "description": "The caller's organization's connectors as its registry lists them: name, version, sign-in state, whether agents may use it, whether it is read only, and the prefix its tools are served under. Never a connector's address or a credential.",
+      "binding": {
+        "server": "Aletia MCP (external server routed by tag-mcp)",
+        "tool": "connectors",
+        "reference": "aletia develop@2b1a4702fabaa934e6a6a1b8957f750e5da151a6 src/lib/mcp/aletia/tool-connectors.ts"
+      }
+    },
+    {
       "name": "tag.knowledge.read",
       "status": "mapped",
       "owner": "tag-mcp / tag-backoffice",

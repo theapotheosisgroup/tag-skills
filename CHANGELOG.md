@@ -22,6 +22,7 @@ All notable changes to this repository are documented here. The format follows [
 
 ### Changed
 
+- governance-concierge 0.2.0 (`tag-concierge` 0.3.0): names only the tools a TAG Harness chat holds, the Aletia MCP tools and the organization's own connectors, instead of the TAG Back Office tools `tag_overview`, `work_status` and `ask_tag`; asking TAG for work is a confirmed `expect` request in the nexus the two organizations share. New registry capability `aletia.connectors.read` (mapped, Aletia MCP `connectors`).
 - governance-data-room 0.2.0 (`tag-governance` 0.2.0, bundled in `tag-concierge` 0.2.0): uses aletia as it is. The data room is the back office's Data room package (client lens `Data room` over requests tagged `data-room`, request templates per document and period), applied to the organization's own workspace the way packages are; the skill raises requests from its templates and one-offs (`expect`), files every document against its request (`supply` with `fileTo`), never creates a lens, and drops `aletia.lens.write`. The `aletia.lens.write` registry entry now describes `lens` `save` as aletia serves it.
 - The Skills CLI is pinned at 1.9.0 (was 1.7.6).
 - Development dependencies moved off newly published advisories, with no change to what a skill ships: `tar` (through the Skills CLI, which still declares `^7`) is overridden to 8.1.3, and `cross-spawn` (through ESLint) moves to 7.1.2 in the lockfile.
