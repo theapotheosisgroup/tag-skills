@@ -9,17 +9,15 @@ Branch from `develop` and open pull requests against `develop` (the default bran
 Finance, people and governance team members can contribute a skill without knowing Git. The [contribute-skill](.claude/skills/contribute-skill/SKILL.md) guide interviews you about the workflow, writes the skill to this contract and leads you to a pull request into `develop` for the code owner to review. You need no Plane ticket: the pull request asks the code owner to link one or to add the `no-ticket` label. It is a contributor tool, not a catalog skill: it lives outside `skills/`, and it is in no package or catalog. Use it in the Claude Desktop app, in one of two ways:
 
 - **The Code tab**, which needs a Pro, Max, Ultra, Team or Enterprise plan. Start a local session: choose **Local** in the environment selector, then **Open folder…** and the folder that holds this repository. Opening the folder loads the guide, so a plain sentence is enough: "Help me add a skill for our month-end accruals." At the start, Claude checks whether this computer can run the checks and send the change to GitHub. If it can, Claude runs the checks and, with your approval at each step, opens the pull request. If it cannot, you install nothing: Claude writes the files and guides you to add them on github.com, as in a chat. Use a local session, not a cloud one. If you have no such folder, use the Chat tab.
-- **The Chat tab** (or the Claude app), on any plan. The chat needs code execution, which is on by default (**Settings**, **Capabilities**, **Code execution and file creation**; some layouts call it **Create and edit files**). Start a new chat with this prompt, and name your own workflow in its last line:
+- **The Chat tab** (or the Claude app), on any plan. The chat needs code execution, which is on by default (**Settings**, **Capabilities**, **Code execution and file creation**; some layouts call it **Create and edit files**). Start a new chat with this sentence:
 
   ```text
-  This is a Claude chat. In your code sandbox, clone https://github.com/theapotheosisgroup/tag-skills
-  (git clone --depth 1; the default branch is develop). Read .claude/skills/contribute-skill/SKILL.md
-  in it and follow it to help me add a skill for: our month-end accruals.
+  use https://github.com/theapotheosisgroup/tag-skills skill builder to build / edit skills for tag-skills
   ```
 
-  Claude interviews you, writes the files, gives you one ZIP file and walks you through uploading it on github.com, where you need a free GitHub account; the checks then run on the pull request.
+  Claude reads the guide from the repository, interviews you, writes the files, gives you one ZIP file and walks you through uploading it on github.com, where you need a free GitHub account; the checks then run on the pull request.
 
-  If Claude says that the chat cannot reach GitHub (a Team or Enterprise plan can block it), upload the guide as a skill instead: open **Customize** in the sidebar, then **Skills** (or **Plugins**), click **Add**, then **Upload skill** (or **Upload plugin**), and turn the skill on. An owner may first have to allow skills that members upload. Then start a new chat: "Use the contribute-skill guide. I want to add a skill for our month-end accruals." Anyone with Git makes the upload file, `contribute-skill.zip`, from the current `develop`, and shares it:
+  If Claude says that the chat cannot reach GitHub (a Team or Enterprise plan can block it), upload the guide as a skill instead: open **Customize** in the sidebar, then **Skills** (or **Plugins**), click **Add**, then **Upload skill** (or **Upload plugin**), and turn the skill on. An owner may first have to allow skills that members upload. Then start a new chat with the same sentence. Anyone with Git makes the upload file, `contribute-skill.zip`, from the current `develop`, and shares it:
 
   ```bash
   git archive --format=zip --prefix=contribute-skill/ -o contribute-skill.zip origin/develop:.claude/skills/contribute-skill

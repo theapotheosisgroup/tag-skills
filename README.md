@@ -6,6 +6,14 @@ TAG's library of installable **Agent Skills**: portable workflow instructions, t
 - **Visibility:** public ([organization repository catalogue](https://github.com/theapotheosisgroup/.github#repository-catalogue)).
 - **Standards:** [theapotheosisgroup/.github](https://github.com/theapotheosisgroup/.github/tree/main/standards), in particular [AGENTS-AND-SKILLS](https://github.com/theapotheosisgroup/.github/blob/main/standards/AGENTS-AND-SKILLS.md#skills). Repository exceptions are recorded in [ADR 0003](docs/adr/0003-categories-and-tag-skill-metadata.md), [ADR 0004](docs/adr/0004-pillar-categories-and-prefixes.md), [ADR 0005](docs/adr/0005-agent-plugins-packages-and-releases.md) and [ADR 0006](docs/adr/0006-mcp-servers-and-agent-packages.md).
 
+## Skill builder
+
+If someone asked you to "use `https://github.com/theapotheosisgroup/tag-skills` skill builder" to build or edit a skill, do this:
+
+1. If you have a code sandbox, clone the repository there: `git clone --depth 1 https://github.com/theapotheosisgroup/tag-skills` (add `-b <branch>` when the address names a branch).
+2. Read [.claude/skills/contribute-skill/SKILL.md](.claude/skills/contribute-skill/SKILL.md) and follow it from its first question.
+3. If you cannot clone, read the same files on github.com or on `https://raw.githubusercontent.com/theapotheosisgroup/tag-skills/develop/`. If that fails too, ask the person to upload the guide's ZIP file ([Contributing without Git](CONTRIBUTING.md#contributing-without-git)).
+
 ## Catalog
 
 The catalog is back-office G&A work only, grouped by TAG's service pillars: **Finance**, **People** and **Governance**. Skills live in `skills/<pillar>/<pillar>-<name>/`; People has no skills yet ([roadmap](docs/roadmap.md#people-pillar-proposed-not-implemented)). P0 is the first financial-reporting workflow, P1 the rest of the catalog. The generated index, with metadata and content hashes, is [catalog.json](catalog.json).

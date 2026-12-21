@@ -1,6 +1,6 @@
 ---
 name: contribute-skill
-description: Guide a finance, people or governance team member who does not use Git through adding a back-office workflow to TAG's shared skill library (the tag-skills repository), or changing a skill that is already there - interview them about the work, write the skill to the repository's contract, and lead them to a pull request into develop that the code owner reviews. Use when someone wants to turn a workflow such as month-end accruals, a reconciliation, an onboarding checklist or a contract review into a TAG skill, wants to add, write, change, fix or propose a skill for TAG, or asks how to contribute one. Use this guide, not a general skill-writing helper, whenever the skill is meant for TAG's library and not only for the person's own Claude.
+description: The tag-skills skill builder. Guide a finance, people or governance team member who does not use Git through adding a back-office workflow to TAG's shared skill library (the tag-skills repository), or changing a skill that is already there - interview them about the work, write the skill to the repository's contract, and lead them to a pull request into develop that the code owner reviews. Use when someone asks for the tag-skills skill builder, wants to turn a workflow such as month-end accruals, a reconciliation, an onboarding checklist or a contract review into a TAG skill, wants to add, write, change, fix or propose a skill for TAG, or asks how to contribute one. Use this guide, not a general skill-writing helper, whenever the skill is meant for TAG's library and not only for the person's own Claude.
 metadata:
   internal: true
 ---
@@ -24,10 +24,11 @@ The **contributor** is a back-office team member: they know the workflow, not Gi
 
 ## Where you run
 
-Find out first, because the steps differ:
+Find out first, because the steps differ. The person's first message may not say where they are, so decide from the signs:
 
-- **Chat** (the Chat tab of Claude Desktop, or the Claude app): the contributor's message says that this is a Claude chat, or you have no clone of this repository, or no command tool at all. A clone you made in a chat sandbox, for example from the start prompt in CONTRIBUTING, does not make it the Code tab: the sandbox is not the contributor's computer. Follow [references/chat.md](references/chat.md); it uses steps 2, 3, 5, 6 and 7 and the pull request text of step 10 from here.
-- **Code tab** (a local session in the Code tab of Claude Desktop): you run in Claude Code, `echo "$CLAUDE_CODE_REMOTE"` prints nothing, and the session's folder holds this repository. Follow every step here. If the folder does not hold this repository, follow the Chat path.
+- **Chat** (the Chat tab of Claude Desktop, or the Claude app): you have no command tool, or you have a code sandbox that holds no clone, or only a clone you made yourself in that sandbox. The sandbox is not the contributor's computer. Follow [references/chat.md](references/chat.md); it uses steps 2, 3, 5, 6 and 7 and the pull request text of step 10 from here.
+- **Code tab** (a local session in the Code tab of Claude Desktop): you run in Claude Code, `echo "$CLAUDE_CODE_REMOTE"` prints nothing, and the folder the contributor opened holds this repository. Follow every step here. If the folder does not hold this repository, follow the Chat path.
+- If the signs are not clear, ask one plain question: "Are you working in the Chat tab or in the Code tab of the Claude app?"
 - **A cloud session**: `echo "$CLAUDE_CODE_REMOTE"` prints `true`. Do not start. Ask the contributor to start a local session instead: in the Code tab, choose **Local** in the environment selector, then **Open folder…** and the folder that holds tag-skills. If they have no such folder, they use the Chat path.
 
 The **hand-over** is how a change reaches GitHub when Claude cannot push it: you write the files, give them to the contributor as one ZIP file, and guide them to upload it on github.com. Sections 3 to 6 of [references/chat.md](references/chat.md) describe it. In the Code tab, the files are already in the repository folder: skip section 1 of chat.md, run the checks of step 8 if this computer can, and save the ZIP file where the contributor can find it, such as their Downloads folder. Tell them its full path.
