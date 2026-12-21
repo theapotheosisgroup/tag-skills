@@ -24,10 +24,10 @@ The **contributor** is a back-office team member: they know the workflow, not Gi
 
 ## Where you run
 
-Find out first, because the steps differ. Decide by whether you hold a clone of this repository, not by whether you can run commands:
+Find out first, because the steps differ:
 
-- **Chat** (the Chat tab of Claude Desktop, or the Claude app): you hold no clone. `git rev-parse --show-toplevel` fails, or you have no command tool at all. This is the case after the contributor uploaded this skill in the Claude app. A code sandbox there is not the contributor's computer. Follow [references/chat.md](references/chat.md); it uses steps 2, 3, 5, 6 and 7 and the pull request text of step 10 from here.
-- **Code tab** (a local session in the Code tab of Claude Desktop): `echo "$CLAUDE_CODE_REMOTE"` prints nothing, and the session's folder holds this repository. Follow every step here. If the folder does not hold this repository, follow the Chat path.
+- **Chat** (the Chat tab of Claude Desktop, or the Claude app): the contributor's message says that this is a Claude chat, or you have no clone of this repository, or no command tool at all. A clone you made in a chat sandbox, for example from the start prompt in CONTRIBUTING, does not make it the Code tab: the sandbox is not the contributor's computer. Follow [references/chat.md](references/chat.md); it uses steps 2, 3, 5, 6 and 7 and the pull request text of step 10 from here.
+- **Code tab** (a local session in the Code tab of Claude Desktop): you run in Claude Code, `echo "$CLAUDE_CODE_REMOTE"` prints nothing, and the session's folder holds this repository. Follow every step here. If the folder does not hold this repository, follow the Chat path.
 - **A cloud session**: `echo "$CLAUDE_CODE_REMOTE"` prints `true`. Do not start. Ask the contributor to start a local session instead: in the Code tab, choose **Local** in the environment selector, then **Open folder…** and the folder that holds tag-skills. If they have no such folder, they use the Chat path.
 
 The **hand-over** is how a change reaches GitHub when Claude cannot push it: you write the files, give them to the contributor as one ZIP file, and guide them to upload it on github.com. Sections 3 to 6 of [references/chat.md](references/chat.md) describe it. In the Code tab, the files are already in the repository folder: skip section 1 of chat.md, run the checks of step 8 if this computer can, and save the ZIP file where the contributor can find it, such as their Downloads folder. Tell them its full path.
