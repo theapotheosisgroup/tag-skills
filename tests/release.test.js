@@ -5,7 +5,7 @@
 
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
-import { cp, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
+import { cp, mkdtemp, readdir, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { describe, test } from "node:test";
@@ -45,6 +45,14 @@ import { repo } from "./helpers.js";
 const CONTEXT = { commit: "0123456789abcdef0123456789abcdef01234567", publishedAt: "2026-11-22T12:00:00Z" };
 const LATER = { commit: "89abcdef0123456789abcdef0123456789abcdef", publishedAt: "2026-12-01T09:30:00Z" };
 
+/** Skills whose version the tests below bump. */
+const BUMPED_SKILLS = [
+  "finance/finance-reconciliation",
+  "finance/finance-variance-analysis",
+  "governance/governance-search-strategy",
+  "governance/governance-triage-nda",
+];
+
 /** Copies the repository (without node_modules, .git and dist) into a temporary directory. */
 async function copyRepo() {
   const dir = await mkdtemp(join(tmpdir(), "tag-release-repo-"));
@@ -53,6 +61,14 @@ async function copyRepo() {
     recursive: true,
     filter: (source) => !skip.has(source.slice(repo.length + 1).split("/")[0]),
   });
+  // Start from a fixed state: the tests bump these skills from 0.1.0 and add changelog sections, so
+  // a committed skill bump or a pending changelog entry must not change what they see.
+  for (const skill of BUMPED_SKILLS) await setSkillVersion(dir, `skills/${skill}`, "0.1.0");
+  for (const name of await readdir(join(dir, "packages"))) {
+    const path = join(dir, "packages", name, "CHANGELOG.md");
+    const text = await readFile(path, "utf8").catch(() => null);
+    if (text !== null) await writeFile(path, text.replace(/(## \[Unreleased\]\n)(?:(?!## \[)[\s\S])*/, "$1\n"));
+  }
   return dir;
 }
 
