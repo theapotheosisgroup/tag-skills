@@ -5,6 +5,8 @@
 //  1. Discovery from the repository root lists every published skill under skills/<pillar>/ (all
 //     19) and never the test fixture or the repository's own contributor skill in .claude/skills/,
 //     which are hidden by `metadata.internal: true`.
+//     The Claude plugin marketplace (.claude-plugin/marketplace.json) lists exactly one plugin, the
+//     contributor skill's own folder, with that one skill and nothing else.
 //  2. Discovery of tests/fixtures with INSTALL_INTERNAL_SKILLS=1 lists the fixture.
 //  3. For codex, claude-code and universal, a selected-skill install into a fresh consumer project
 //     puts exactly the selected skills where that client reads them, every file byte-for-byte equal
@@ -131,6 +133,21 @@ try {
   for (const { name } of published) {
     if (!lists(root.output, name)) fail(`discovery from the repository root does not list "${name}":\n${root.output}`);
   }
+  const marketplace = JSON.parse(await readFile(join(repo, ".claude-plugin", "marketplace.json"), "utf8"));
+  const entry = marketplace.plugins?.[0];
+  const builderDir = join(repo, ".claude", "skills", CONTRIBUTOR);
+  if (
+    marketplace.plugins?.length !== 1 ||
+    entry.source !== `./.claude/skills/${CONTRIBUTOR}` ||
+    JSON.stringify(entry.skills) !== '["./"]' ||
+    ["commands", "agents", "hooks", "mcpServers", "lspServers", "outputStyles"].some((key) => key in entry) ||
+    !(await readFile(join(builderDir, "SKILL.md"), "utf8")).includes(`\nname: ${CONTRIBUTOR}\n`) ||
+    (await entries(builderDir)).some((e) => e !== "SKILL.md" && e !== "references")
+  )
+    fail(
+      `.claude-plugin/marketplace.json must list exactly one plugin, the ${CONTRIBUTOR} folder with only that skill`,
+    );
+  console.log(`ok - .claude-plugin/marketplace.json lists one plugin, the ${CONTRIBUTOR} folder, and no other skill`);
   console.log(
     `ok - repository root lists all ${published.length} published skills and hides the fixture and the contributor skill`,
   );

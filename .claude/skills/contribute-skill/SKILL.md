@@ -7,7 +7,7 @@ metadata:
 
 # Contribute a skill to tag-skills
 
-This is a contributor tool for this repository, not a catalog skill. It lives in `.claude/skills/`, outside `skills/`, so the validator, the catalog and the packages never see it. `metadata.internal: true` hides it from Skills CLI discovery. A copy can also be uploaded to the Claude app ([CONTRIBUTING](../../../CONTRIBUTING.md#contributing-without-git)).
+This is a contributor tool for this repository, not a catalog skill. It lives in `.claude/skills/`, outside `skills/`, so the validator, the catalog and the packages never see it. `metadata.internal: true` hides it from Skills CLI discovery. It can also be installed as the plugin `tag-skills-skill-builder` from this repository's marketplace, or uploaded to the Claude app ([CONTRIBUTING](../../../CONTRIBUTING.md#contributing-without-git)). An installed or uploaded copy has no repository around it, so its links to repository files do not open: read those files in a clone, as the Chat path does.
 
 The **contributor** is a back-office team member: they know the workflow, not Git, Node, a terminal or the repository. You do the technical work; they decide what the skill says and approve each action that leaves their computer.
 

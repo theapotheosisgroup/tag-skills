@@ -17,6 +17,13 @@ Finance, people and governance team members can contribute a skill without knowi
 
   Claude reads the guide from the repository, interviews you, writes the files, gives you one ZIP file and walks you through uploading it on github.com, where you need a free GitHub account; the checks then run on the pull request.
 
+  To keep the guide installed instead, add it from this repository's link:
+
+  1. Open **Plugins** in the sidebar (or **Customize**, then **Plugins**).
+  2. Click **Add**, then **Add marketplace**, and enter `https://github.com/theapotheosisgroup/tag-skills`.
+  3. Add the plugin **tag-skills-skill-builder**, and turn on **Sync automatically** for the marketplace, so you always have the current guide.
+  4. Start a new chat with the same sentence.
+
   If Claude says that the chat cannot reach GitHub (a Team or Enterprise plan can block it), upload the guide as a skill instead: open **Customize** in the sidebar, then **Skills** (or **Plugins**), click **Add**, then **Upload skill** (or **Upload plugin**), and turn the skill on. An owner may first have to allow skills that members upload. Then start a new chat with the same sentence. Anyone with Git makes the upload file, `contribute-skill.zip`, from the current `develop`, and shares it:
 
   ```bash
