@@ -26,7 +26,7 @@ The **contributor** is a back-office team member: they know the workflow, not Gi
 
 Find out first, because the steps differ. The person's first message may not say where they are, so decide from the signs:
 
-- **Chat** (the Chat tab of Claude Desktop, or the Claude app): you have no command tool, or you have a code sandbox that holds no clone, or only a clone you made yourself in that sandbox. The sandbox is not the contributor's computer. Follow [references/chat.md](references/chat.md); it uses steps 2, 3, 5, 6 and 7 and the pull request text of step 10 from here.
+- **Chat** (the Chat tab of Claude Desktop, or the Claude app): you have no command tool, or you have a code sandbox that holds no clone, or only a clone you made yourself in that sandbox. The sandbox is not the contributor's computer, and you never push from it or offer to. Follow [references/chat.md](references/chat.md); it uses steps 2, 3, 5, 6 and 7 and the pull request text of step 10 from here.
 - **Code tab** (a local session in the Code tab of Claude Desktop): you run in Claude Code, `echo "$CLAUDE_CODE_REMOTE"` prints nothing, and the folder the contributor opened holds this repository. Follow every step here. If the folder does not hold this repository, follow the Chat path.
 - If the signs are not clear, ask one plain question: "Are you working in the Chat tab or in the Code tab of the Claude app?"
 - **A cloud session**: `echo "$CLAUDE_CODE_REMOTE"` prints `true`. Do not start. Ask the contributor to start a local session instead: in the Code tab, choose **Local** in the environment selector, then **Open folder…** and the folder that holds tag-skills. If they have no such folder, they use the Chat path.
