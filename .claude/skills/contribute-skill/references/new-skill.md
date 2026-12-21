@@ -54,7 +54,7 @@ Fill in every field of [the schema](../../../../schemas/tag-skill.schema.json):
 
 ## 4. Put it in a package and a profile
 
-- Add `{ "name": "<name>", "tier": "<tier>" }` to the pillar's home package, `packages/tag-<pillar>/plugin.json`. Ask the contributor for the tier: `foundation`, `structure` or `turnkey` ([tiers](../../../../packages/README.md#packages-and-tiers)). If they do not know, use `turnkey` and say so in the pull request.
+- Add `{ "name": "<name>", "tier": "<tier>" }` to the pillar's home package, `packages/tag-<pillar>/plugin.json`. Do not ask the contributor for the tier ([tiers](../../../../packages/README.md#packages-and-tiers)): use `turnkey`, and write in the pull request "Tier set to turnkey by default. Code owner: please set the tier."
 - Add `- <name>: <what it does>.` under `## [Unreleased]`, in an `### Added` section, in that package's `CHANGELOG.md`. Leave the package `version` alone: the code owner decides when to release.
 - Add the name to `profiles/<pillar>.json`.
 
@@ -62,13 +62,13 @@ Fill in every field of [the schema](../../../../schemas/tag-skill.schema.json):
 
 A new skill changes these. The tests fail until each one is updated:
 
-- [README.md](../../../../README.md): a row in the Catalog table, in the same format as its neighbours; the skill count in the repository status line, the Status table and the Profiles table (`backoffice` and the pillar's own row).
+- [README.md](../../../../README.md): a row in the Catalog table, in the same format as its neighbours; the skill count in the repository status line, the Status table and the Profiles table (`backoffice` and the pillar's own row); the count in the Packages table ("The 9 `finance-` skills"); for a TAG-original skill, every place that counts or names the TAG-original skills (`grep -n "TAG-original" README.md` finds them).
 - [skills/README.md](../../../../skills/README.md): the pillar's row.
 - [packages/README.md](../../../../packages/README.md#packages-and-tiers): the tier table.
-- `tests/repository.test.js`: the catalog's skill count.
+- `tests/repository.test.js`: add the name, in name order, to the pillar's list (`FINANCE` or `GOVERNANCE`) and to `ORIGINAL`, the list of TAG-original skills. Raise the number of TAG-original skills in the title of the first test. Raise the catalog's skill count, and the number in that test's title.
 - `scripts/smoke-skills-cli.js`: `EXPECTED_SKILLS` and the count in its header comment.
 - [tests/selection/cases.json](../../../../tests/selection/cases.json): one case per request from interview question 1, with the audience and the new skill as `expect`.
 
 Search for the current count (`grep -rn "<count>" README.md skills/README.md tests/ scripts/`) to find every place it is written.
 
-Done when `npm run catalog:generate` has run and every check in step 7 of the skill passes.
+Done when `npm run catalog:generate` has run and every check in step 8 of the skill passes.

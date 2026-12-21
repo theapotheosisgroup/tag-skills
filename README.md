@@ -3,7 +3,7 @@
 TAG's library of installable **Agent Skills**: portable workflow instructions, templates and small scripts that teach an agent how to do TAG back-office work through TAG's authorized capabilities. Distributed from this Git repository with the [Vercel Skills CLI](https://github.com/vercel-labs/skills), and released as versioned [Agent Plugins 1.0.0](https://agent-plugins.org/specification) packages on GitHub releases ([packages](#packages-and-releases)); no npm package is published.
 
 - **Repository status:** **Active development**. The 19-skill back-office catalog (16 forks, the instructions of two TAG agents and one TAG-original workflow) is implemented; live capability bindings are pending in other repositories ([integration](docs/integration/README.md)).
-- **Visibility:** private ([organization repository catalogue](https://github.com/theapotheosisgroup/.github#repository-catalogue)).
+- **Visibility:** public ([organization repository catalogue](https://github.com/theapotheosisgroup/.github#repository-catalogue)).
 - **Standards:** [theapotheosisgroup/.github](https://github.com/theapotheosisgroup/.github/tree/main/standards), in particular [AGENTS-AND-SKILLS](https://github.com/theapotheosisgroup/.github/blob/main/standards/AGENTS-AND-SKILLS.md#skills). Repository exceptions are recorded in [ADR 0003](docs/adr/0003-categories-and-tag-skill-metadata.md), [ADR 0004](docs/adr/0004-pillar-categories-and-prefixes.md), [ADR 0005](docs/adr/0005-agent-plugins-packages-and-releases.md) and [ADR 0006](docs/adr/0006-mcp-servers-and-agent-packages.md).
 
 ## Catalog
@@ -38,7 +38,7 @@ Side effects: `none` (guidance only), `read` (reads organization data through ca
 
 ## Quick start (consumers)
 
-The repository is private: the CLI clones it with your existing Git, SSH or GitHub credentials. Never put a token in a command or a configuration file.
+The repository is public: the CLI clones it without credentials. Never put a token in a command or a configuration file.
 
 ```bash
 # Inspect the catalog
@@ -167,7 +167,7 @@ Start with [CONTRIBUTING.md](CONTRIBUTING.md) (forking and updating skills, nami
 | `markdown` | markdownlint over every Markdown file |
 | `links` | lychee, offline: relative links and anchors |
 | `codeowners` | GitHub's CODEOWNERS validation at the pull request head |
-| `security / secrets`, `security / dependencies` | The organization's [reusable security workflow](https://github.com/theapotheosisgroup/.github/blob/main/.github/workflows/reusable-security.yml): gitleaks over the full history; OSV-Scanner vulnerability and license policy over `package-lock.json`. `dependency-review` is off: private repository on the Team plan, without GitHub Code Security. |
+| `security / secrets`, `security / dependencies` | The organization's [reusable security workflow](https://github.com/theapotheosisgroup/.github/blob/main/.github/workflows/reusable-security.yml): gitleaks over the full history; OSV-Scanner vulnerability and license policy over `package-lock.json`. `dependency-review` is off. |
 | `security summary` | Writes the outcome of the two `security` jobs to the run's summary page. It reports only; the two jobs above are the ones that block |
 | `ticket-link` | Its own workflow, [`ticket-link.yml`](.github/workflows/ticket-link.yml), the same file in every TAG repository: the pull request names the Plane ticket it was claimed under (an identifier such as `TAG-123`) in its title, its branch name or its description. Exempt: a pull request opened by a bot, a release pull request (`develop` into `main`) and its back-merge, and one carrying the label `no-ticket` whose description says why. No ruleset requires it yet |
 | `main-from-develop` | Its own workflow, [`main-from-develop.yml`](.github/workflows/main-from-develop.yml), the same file in every TAG repository, on pull requests into `main` only: the head is this repository's own `develop`. Anything else fails with "main is updated only by a release PR from develop"; retarget it onto `develop`. The ruleset "main from develop" requires it on `main` |

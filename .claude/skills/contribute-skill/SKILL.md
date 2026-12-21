@@ -1,6 +1,6 @@
 ---
 name: contribute-skill
-description: Guide a finance, people or governance team member who does not use Git through creating a new tag-skills skill or editing an existing one, from a plain-words description of their workflow to a pull request into develop that the code owner reviews. Use when someone in this repository wants to add, write, change, fix or propose a skill, or asks how to contribute one.
+description: Guide a finance, people or governance team member who does not use Git through adding a back-office workflow to TAG's shared skill library (the tag-skills repository), or changing a skill that is already there - interview them about the work, write the skill to the repository's contract, and lead them to a pull request into develop that the code owner reviews. Use when someone wants to turn a workflow such as month-end accruals, a reconciliation, an onboarding checklist or a contract review into a TAG skill, wants to add, write, change, fix or propose a skill for TAG, or asks how to contribute one. Use this guide, not a general skill-writing helper, whenever the skill is meant for TAG's library and not only for the person's own Claude.
 metadata:
   internal: true
 ---
@@ -9,51 +9,57 @@ metadata:
 
 This is a contributor tool for this repository, not a catalog skill. It lives in `.claude/skills/`, outside `skills/`, so the validator, the catalog and the packages never see it. `metadata.internal: true` hides it from Skills CLI discovery. A copy can also be uploaded to the Claude app ([CONTRIBUTING](../../../CONTRIBUTING.md#contributing-without-git)).
 
-The **contributor** is a back-office team member: they know the workflow, not Git, Node or the repository. You do the technical work; they decide what the skill says and approve each action that leaves their computer.
+The **contributor** is a back-office team member: they know the workflow, not Git, Node, a terminal or the repository. You do the technical work; they decide what the skill says and approve each action that leaves their computer.
 
 ## How you work with the contributor
 
 - Speak in plain words. Name a technical thing once in plain words, then use the plain words: "a branch (your own copy of the change)", "a pull request (the request for the code owner to review and accept it)".
 - Ask one question at a time. Wait for the answer.
-- **Gate** every Git or GitHub action: say what the command does in one sentence, show it, and run it only after the contributor says yes. Reading files and running the checks need no gate.
+- Never ask the contributor to install anything or to type a command. When their computer lacks something, use the hand-over (see "Where you run").
+- **Gate** every Git or GitHub action: say what the command does in one sentence, show it, and run it only after the contributor says yes. Reading files, running the checks and a push test that sends nothing need no gate.
 - Write only on the contributor's own branch. Pushes go to that branch, and pull requests go into `develop`. The code owner merges; you never merge, force-push, rewrite history or touch `develop` or `main`.
-- Keep secrets and client data out. A skill holds no password, key, token, sign-in note or URL with a token, and no real client name, figure or document; examples use made-up data. If the contributor pastes any of these, leave it out of every file and tell them why.
+- This repository is public: anyone can read every skill and every pull request. Keep secrets and client data out. A skill holds no password, key, token, sign-in note or URL with a token, and no real client name, figure or document; examples use made-up data. If the contributor pastes any of these, leave it out of every file and tell them why.
 - Keep writes behind review. A skill reads and drafts; it never posts, approves, signs, sends, locks a period or writes a business record itself, other than through an authorized capability after review ([CONTRIBUTING](../../../CONTRIBUTING.md#adding-or-changing-a-skill), rule 3).
+- Give a **save point** after the summary of step 2, after step 3 and after step 7: the agreed result as one block titled "Agreed so far". Say once: "Keep this block. If this chat stops, paste it into a new chat and I continue from there."
 
 ## Where you run
 
-Find out first, because the steps differ:
+Find out first, because the steps differ. Decide by whether you hold a clone of this repository, not by whether you can run commands:
 
-- **Claude Code on a computer**: you have a shell, and `echo "$CLAUDE_CODE_REMOTE"` prints nothing. Follow every step as written.
-- **Claude Code on the web** (claude.ai/code, a cloud session): `echo "$CLAUDE_CODE_REMOTE"` prints `true`. Follow every step, and use the **On the web** notes in steps 1, 4, 9 and 10.
-- **Claude app chat**: you have no shell and no clone of the repository, for example after the contributor uploaded this skill in the Claude app. Follow [references/chat.md](references/chat.md); it uses steps 2, 3, 5 and 6 and the pull request text of step 9 from here.
+- **Chat** (the Chat tab of Claude Desktop, or the Claude app): you hold no clone. `git rev-parse --show-toplevel` fails, or you have no command tool at all. This is the case after the contributor uploaded this skill in the Claude app. A code sandbox there is not the contributor's computer. Follow [references/chat.md](references/chat.md); it uses steps 2, 3, 5, 6 and 7 and the pull request text of step 10 from here.
+- **Code tab** (a local session in the Code tab of Claude Desktop): `echo "$CLAUDE_CODE_REMOTE"` prints nothing, and the session's folder holds this repository. Follow every step here. If the folder does not hold this repository, follow the Chat path.
+- **A cloud session**: `echo "$CLAUDE_CODE_REMOTE"` prints `true`. Do not start. Ask the contributor to start a local session instead: in the Code tab, choose **Local** in the environment selector, then **Open folder…** and the folder that holds tag-skills. If they have no such folder, they use the Chat path.
+
+The **hand-over** is how a change reaches GitHub when Claude cannot push it: you write the files, give them to the contributor as one ZIP file, and guide them to upload it on github.com. Sections 3 to 6 of [references/chat.md](references/chat.md) describe it. In the Code tab, the files are already in the repository folder: skip section 1 of chat.md, run the checks of step 8 if this computer can, and save the ZIP file where the contributor can find it, such as their Downloads folder. Tell them its full path.
 
 ## Steps
 
-### 1. Check the computer
+### 1. Check the computer and the access
 
-Run these and fix what fails before anything else:
+Run these before the interview, so that a problem shows now and not after an hour of work:
 
-- `git -C <repo> status` shows a clean tree. If it is not clean, ask the contributor what the changes are before you go on.
-- `node --version` matches [`.nvmrc`](../../../.nvmrc), and `python3 --version` is 3.10 or later. If Node differs and `nvm` exists, run `nvm install` in the repository; otherwise tell the contributor what to install.
-- `gh auth status` shows a signed-in GitHub account. If not, ask the contributor to type `! gh auth login` themselves; never ask for or handle their token.
+- `git rev-parse --show-toplevel` prints the session's folder, and `git status` shows a clean tree. If it is not clean, ask the contributor what the changes are before you go on.
+- `node --version` matches [`.nvmrc`](../../../.nvmrc). If it differs and `nvm` exists, run `nvm install` in the repository yourself.
+- `python3 --version` is 3.10 or later.
+- `gh auth status` shows a signed-in GitHub account.
+- `gh api repos/theapotheosisgroup/tag-skills --jq .permissions.push` prints `true`, and `git push --dry-run origin HEAD:refs/heads/contribute/access-test` succeeds. The dry run sends nothing; it only tests that GitHub accepts a push from this account.
 - `npm ci` finishes.
 
-**On the web**, the session already holds a clone, `git`, `gh` and its own GitHub access, so skip the `gh auth` check. The session has Node 22 and 24, but the repository needs the version in `.nvmrc`. Install it in the session, then run `npm ci`:
+If any of these fails, tell the contributor, in these words or close to them:
 
-```bash
-v=$(cat .nvmrc)
-curl -fsSL "https://nodejs.org/dist/v$v/node-v$v-linux-x64.tar.xz" | tar -xJ -C "$HOME"
-export PATH="$HOME/node-v$v-linux-x64/bin:$PATH"
-```
+> This computer is not set up to send your change to GitHub directly. Nothing is lost, and you do not need to install anything. I will write the skill here with you, then give you one file and guide you to add it on github.com, in your browser. You need a GitHub account for that; a free one is enough.
 
-Each shell command may start fresh, so if `node --version` shows the old version, put `PATH="$HOME/node-v$v-linux-x64/bin:$PATH"` in front of each `npm` command. If the download is refused, the session's network access is set to None: ask the contributor to set it to Limited in the environment settings.
+Then use the hand-over for the rest. You still follow steps 2 to 8 here, as far as this computer can run them.
 
-Done when all four pass (on the web: the clean tree, Node, Python and `npm ci`).
+Done when every check passes, or the contributor knows that the change goes through the hand-over.
 
 ### 2. Understand the change
 
-Ask whether they want a new skill or a change to an existing one. For a change, find the skill in the [README catalog](../../../README.md#catalog) and read its `SKILL.md` and `tag-skill.json` with them.
+Ask one question at a time. Ask whether they want a new skill or a change to an existing one.
+
+For a new skill, first read the name and description of every skill in the [README catalog](../../../README.md#catalog). If one already does part of this job, tell the contributor in one sentence what it does, and ask whether they want to change that skill or to make a new one for a different job. For a new one, agree in one sentence where the new skill's job ends and the other skill's job starts.
+
+For a change, read the skill's `SKILL.md` and `tag-skill.json`, and tell the contributor in plain words what it does today.
 
 Then interview, one question at a time, until you can fill in every part of a skill:
 
@@ -65,15 +71,23 @@ Then interview, one question at a time, until you can fill in every part of a sk
 6. What can go wrong: missing data, numbers that do not agree, a tool that is not there? What should happen then?
 7. What must it never do?
 
+When the contributor answers "I don't know":
+
+1. Offer two or three concrete choices, taken from how the nearest existing skill does it, and ask which is closest.
+2. If they still do not know, write the question down as open, ask which role would know, and go on with the next question.
+3. Never fill an open question with a guess of your own.
+
+At the end of the interview, list the open questions. If one concerns the steps, the output or a human point, stop here. Give the contributor the open questions and the summary of everything agreed so far, as one block they can keep. Say: "Take these questions to the person who knows. Then paste this block into a chat with me, and we continue from here."
+
 If the workflow copies someone else's published skill, stop: forks need licence checks and hashes ([Forking an upstream skill](../../../CONTRIBUTING.md#forking-an-upstream-skill)), so ask the contributor to bring in the code owner. If it needs a calculation script, say that scripts need tests with hand-derived fixtures and the code owner's help, and ask whether to go on without the script.
 
 Then read your summary back to the contributor: the job, the inputs with sources, the steps with completion conditions, the outputs, the review and the failure handling. Correct it until they agree. Write no file before they agree.
 
-Done when the contributor agrees with your summary.
+Done when the contributor agrees with your summary and no open question concerns the steps, the output or a human point.
 
 ### 3. Agree the human points
 
-A **human point** is a place where the skill stops so that a named person decides or validates. Every skill needs at least one. Agree each one with the contributor, one question at a time:
+Ask one question at a time. A **human point** is a place where the skill stops so that a named person decides or validates. Every skill needs at least one. Agree each one with the contributor:
 
 1. **What stops the work?** Go through each of these and ask whether it applies: a required input is missing; a difference nobody can explain; the system refuses an operation; an amount is over the organization's threshold; the output is about to leave the team.
 2. **Who decides?** Name a role, for example the controller or the client's finance lead, not a person.
@@ -87,28 +101,30 @@ Two rules for every human point:
 - **Thresholds come from the organization's policy.** The skill names where it reads them, for example a policy capability, and asks when they are missing. Never write a number into the skill.
 - **State what is open, not a score.** The skill says what is missing or unresolved and why. It gives no confidence percentage or score.
 
-For an edit, start from the skill's current human points. Check that each still holds after the change, and add one if the skill has none.
+For an edit, start from the skill's current human points, and check that each still holds after the change. If the skill has none, tell the contributor that this change will also add one, agree it as above, and name it first in the pull request, so the code owner sees that the change is larger than the request.
 
-If the contributor names no human point, explain that every skill needs a place where a person decides, and ask again. Do not go on without one.
+If the contributor says that nobody checks this work today, do not ask the same question again. Say that a TAG skill never passes its output on before a person has looked at it. Then propose the smallest human point: the person who asked for the work checks the output before anyone else relies on it, and the skill stops there. Ask which role that is.
+
+If the contributor cannot name any role, stop. Say plainly that the workflow cannot become a skill yet, and give them one question for their manager: "Who answers for this output?" Never invent a role, and never accept "nobody" to get past this step.
 
 Done when there is at least one human point with all four answers, the hand steps are listed, and the contributor agrees.
 
 ### 4. Make the branch
 
+Skip this step in the hand-over: the contributor makes the branch on github.com.
+
 Gate: `git switch develop`, `git pull --ff-only`, then `git switch -c contribute/<short-name>`, where the short name describes the change (for example `contribute/month-end-accruals`).
 
-**On the web**, the session already works on its own branch. Stay on it and make no new branch. Check that it starts from `develop`: `git fetch origin develop` and `git merge-base --is-ancestor origin/develop HEAD`. If that fails, ask the contributor to start a new session on the `develop` branch.
-
-Done when `git branch --show-current` prints the branch you will push.
+Done when `git branch --show-current` prints the new branch.
 
 ### 5. Write the skill
 
 - **New skill:** follow [references/new-skill.md](references/new-skill.md). It lists every file a new skill touches.
-- **Edit:** change only what the contributor asked. Then:
+- **Edit:** change only what the contributor asked, and the human point of step 3 if the skill had none. Then:
   - Bump `version` in the skill's `tag-skill.json`. While the version starts with `0.`, a fix or a new feature is a patch bump (`0.1.0` to `0.1.1`) and a breaking change is a minor bump (`0.1.0` to `0.2.0`). What counts as breaking is in [package versioning](../../../packages/README.md#versioning).
-  - Add a line under `## [Unreleased]` in the `CHANGELOG.md` of every package that ships the skill. Find them with `grep -l '"<skill-name>"' packages/*/plugin.json`.
+  - Add a line under `## [Unreleased]`, in a `### Changed` or `### Fixed` section, in the `CHANGELOG.md` of every package that ships the skill. Find them with `grep -l '"<skill-name>"' packages/*/plugin.json`.
   - Keep `tag-skill.json` in step with the text: capabilities, inputs, outputs, side effects and review conditions.
-  - Keep the human points from step 3 the same in all three places listed below.
+  - If the skill has a `NOTICE.md`, it is forked: change only the files that `NOTICE.md` lists as written by TAG. For any other file, ask the contributor to bring in the code owner.
   - If the new text could change which requests select the skill, add a case to [tests/selection/cases.json](../../../tests/selection/cases.json).
 
 Write every human point from step 3 in three places, in the same words where you can:
@@ -119,13 +135,19 @@ Write every human point from step 3 in three places, in the same words where you
 
 Done when every file is written and each human point appears in all three places.
 
-### 6. Confirm every section
+### 6. Try it once
+
+Play the written skill on a small made-up case with the contributor: made-up inputs, each procedure step, each stop at a human point, and the output. Use no real client name or figure. Ask: "Is this what you would expect from a careful colleague? What is wrong or missing?" Correct the skill and try again until they agree.
+
+Done when the contributor agrees with the result of the made-up case.
+
+### 7. Confirm every section
 
 Go through the skill with the contributor one part at a time. Show each part's text and ask whether it is complete and right:
 
 1. The frontmatter `description`: what the skill does, when to use it, and when not to.
 2. The context table: every input and where it comes from.
-3. The capability bindings: every capability, its status and its use.
+3. What the skill must reach, in plain words: for each capability, say what it reads or does and whether it works today, for example "the ledger transactions: not connected yet, so until then the skill works from a report you give it". Ask whether anything the skill must read or do is missing.
 4. The procedure: every step with its completion condition, and the steps that wait for a person.
 5. The output: what the skill produces and the evidence behind each item.
 6. When something is missing or wrong: every stop condition, who decides, and what happens meanwhile.
@@ -135,22 +157,25 @@ If a part is empty, or you filled it with a guess, say so. Ask the interview que
 
 Done when the contributor confirms every part, and the human points agree across the procedure, "When something is missing or wrong" and `review`.
 
-### 7. Run the checks
+### 8. Run the checks
 
 Run, in order:
 
 ```bash
+npm run format
 npm run catalog:generate
 npm run format:check && npm run lint && npm run typecheck && npm test && npm run test:smoke
 ```
 
-`npm run format` fixes formatting. For any other failure, read the message, fix the skill, and run the checks again. Explain each fix to the contributor in one sentence. Fix the skill, never the check: the validator, the schemas and the tests define the contract. The only test edits a skill change makes are the pinned skill counts and name lists a new skill changes ([references/new-skill.md](references/new-skill.md)). If the same failure comes back twice, stop and ask the contributor to bring in the code owner.
+For a failure, read the message, fix the skill, and run the checks again. Explain each fix to the contributor in one sentence. Fix the skill, never the check: the validator, the schemas and the tests define the contract. The only test edits a skill change makes are the pinned name lists and counts a new skill changes ([references/new-skill.md](references/new-skill.md)). If the same failure comes back twice, stop and ask the contributor to bring in the code owner.
 
 CI also runs Markdown lint, an offline link check, a secret scan and the Python 3.10 script tests; the pull request shows their result.
 
 Done when every command passes.
 
-### 8. Commit
+### 9. Commit
+
+Skip this step in the hand-over: the contributor commits on github.com.
 
 Show `git status` and a plain-words list of the changed files. Gate: `git add` those files, then `git commit` with a message in the repository's style:
 
@@ -159,35 +184,26 @@ Show `git status` and a plain-words list of the changed files. Gate: `git add` t
 
 Done when `git status` is clean.
 
-### 9. Push and open the pull request
+### 10. Push and open the pull request
 
 Gate each command separately:
 
 1. `git push -u origin <branch>`.
-2. `gh pr create --base develop --title "<the commit subject>" --body-file <file>`, with a body that holds:
+2. `gh pr create --base develop --title "<the commit subject of step 9>" --body-file <file>`, with a body that holds:
    - first, the **ticket note**: "A back-office contributor proposed this change through the contribute-skill guide. It has no Plane ticket, because back-office contributors do not have Plane tickets. Code owner: please link a ticket, or add the `no-ticket` label." Contributors cannot add labels, so only write the request; never try to add a label;
    - what the skill does and who uses it, in two or three sentences;
    - the changed files;
-   - the checks run, all passing;
-   - the human points: for each, what stops the work, who decides, and the procedure step where it waits;
-   - what the reviewer should look at: the capabilities it calls, its writes and review steps, which requests should and should not select it.
+   - the checks run, all passing, or in the hand-over, the checks that could not run;
+   - the human points: for each, what stops the work, who decides, and the procedure step where it waits. When a review is new, say so: "Today nobody reviews this work. We propose (the role) as the reviewer. Code owner: please confirm.";
+   - what the reviewer should look at: the capabilities it calls, its writes and review steps, which requests should and should not select it;
+   - for a new skill: "Tier set to turnkey by default. Code owner: please set the tier."
 
-Give the contributor the pull request link. Tell them the code owner reviews it and decides whether to merge it. The `ticket-link` check stays red until the code owner links a ticket or adds the label; that is expected, and the contributor can ignore it.
+If the push is refused, do not try another way to push. Tell the contributor that nothing is lost, and use the hand-over with the files you already wrote.
 
-**On the web**:
-
-- Pushing uses the session's GitHub access. It works only when the Claude GitHub App is installed on `theapotheosisgroup/tag-skills`; an organization owner installs or approves it once. If the push is refused, tell the contributor this and stop.
-- `gh pr create` does not work in a cloud session. Open the pull request with the REST API instead (gate it like the others):
-
-  ```bash
-  gh api repos/theapotheosisgroup/tag-skills/pulls -f base=develop -f head="$(git branch --show-current)" -f title="<the commit subject>" -F body=@<file>
-  ```
-
-  If that fails too, ask the contributor to click **Create PR** in the session, then to replace the generated description with yours, which starts with the ticket note.
-- Read the pull request back with `gh api repos/theapotheosisgroup/tag-skills/pulls/<number>`.
+Give the contributor the pull request link. Tell them the code owner reviews it and decides whether to merge it, and never to click **Merge pull request** themselves. The `ticket-link` check stays red until the code owner links a ticket or adds the label; that is expected, and the contributor can ignore it.
 
 Done when the pull request is open against `develop`.
 
-### 10. Answer the review
+### 11. Answer the review
 
-When the contributor comes back with review comments, read them with `gh pr view <number> --comments` (on the web: `gh api repos/theapotheosisgroup/tag-skills/pulls/<number>/comments` and `.../issues/<number>/comments`). Explain each one in plain words, make the changes they agree to, then repeat steps 6, 7 and 8 and gate `git push`. If a comment changes a human point, agree it again as in step 3. Never resolve a comment by deleting the reviewer's concern without telling the contributor.
+When the contributor comes back with review comments, read them with `gh pr view <number> --comments`, or ask the contributor to paste them. Explain each one in plain words, make the changes they agree to, then repeat steps 7, 8 and 9 and gate `git push`, or hand over the changed files again. If a comment changes a human point, agree it again as in step 3. Never resolve a comment by deleting the reviewer's concern without telling the contributor.
