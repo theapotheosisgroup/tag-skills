@@ -1,0 +1,193 @@
+---
+name: contribute-skill
+description: Guide a finance, people or governance team member who does not use Git through creating a new tag-skills skill or editing an existing one, from a plain-words description of their workflow to a pull request into develop that the code owner reviews. Use when someone in this repository wants to add, write, change, fix or propose a skill, or asks how to contribute one.
+metadata:
+  internal: true
+---
+
+# Contribute a skill to tag-skills
+
+This is a contributor tool for this repository, not a catalog skill. It lives in `.claude/skills/`, outside `skills/`, so the validator, the catalog and the packages never see it. `metadata.internal: true` hides it from Skills CLI discovery. A copy can also be uploaded to the Claude app ([CONTRIBUTING](../../../CONTRIBUTING.md#contributing-without-git)).
+
+The **contributor** is a back-office team member: they know the workflow, not Git, Node or the repository. You do the technical work; they decide what the skill says and approve each action that leaves their computer.
+
+## How you work with the contributor
+
+- Speak in plain words. Name a technical thing once in plain words, then use the plain words: "a branch (your own copy of the change)", "a pull request (the request for the code owner to review and accept it)".
+- Ask one question at a time. Wait for the answer.
+- **Gate** every Git or GitHub action: say what the command does in one sentence, show it, and run it only after the contributor says yes. Reading files and running the checks need no gate.
+- Write only on the contributor's own branch. Pushes go to that branch, and pull requests go into `develop`. The code owner merges; you never merge, force-push, rewrite history or touch `develop` or `main`.
+- Keep secrets and client data out. A skill holds no password, key, token, sign-in note or URL with a token, and no real client name, figure or document; examples use made-up data. If the contributor pastes any of these, leave it out of every file and tell them why.
+- Keep writes behind review. A skill reads and drafts; it never posts, approves, signs, sends, locks a period or writes a business record itself, other than through an authorized capability after review ([CONTRIBUTING](../../../CONTRIBUTING.md#adding-or-changing-a-skill), rule 3).
+
+## Where you run
+
+Find out first, because the steps differ:
+
+- **Claude Code on a computer**: you have a shell, and `echo "$CLAUDE_CODE_REMOTE"` prints nothing. Follow every step as written.
+- **Claude Code on the web** (claude.ai/code, a cloud session): `echo "$CLAUDE_CODE_REMOTE"` prints `true`. Follow every step, and use the **On the web** notes in steps 1, 4, 9 and 10.
+- **Claude app chat**: you have no shell and no clone of the repository, for example after the contributor uploaded this skill in the Claude app. Follow [references/chat.md](references/chat.md); it uses steps 2, 3, 5 and 6 and the pull request text of step 9 from here.
+
+## Steps
+
+### 1. Check the computer
+
+Run these and fix what fails before anything else:
+
+- `git -C <repo> status` shows a clean tree. If it is not clean, ask the contributor what the changes are before you go on.
+- `node --version` matches [`.nvmrc`](../../../.nvmrc), and `python3 --version` is 3.10 or later. If Node differs and `nvm` exists, run `nvm install` in the repository; otherwise tell the contributor what to install.
+- `gh auth status` shows a signed-in GitHub account. If not, ask the contributor to type `! gh auth login` themselves; never ask for or handle their token.
+- `npm ci` finishes.
+
+**On the web**, the session already holds a clone, `git`, `gh` and its own GitHub access, so skip the `gh auth` check. The session has Node 22 and 24, but the repository needs the version in `.nvmrc`. Install it in the session, then run `npm ci`:
+
+```bash
+v=$(cat .nvmrc)
+curl -fsSL "https://nodejs.org/dist/v$v/node-v$v-linux-x64.tar.xz" | tar -xJ -C "$HOME"
+export PATH="$HOME/node-v$v-linux-x64/bin:$PATH"
+```
+
+Each shell command may start fresh, so if `node --version` shows the old version, put `PATH="$HOME/node-v$v-linux-x64/bin:$PATH"` in front of each `npm` command. If the download is refused, the session's network access is set to None: ask the contributor to set it to Limited in the environment settings.
+
+Done when all four pass (on the web: the clean tree, Node, Python and `npm ci`).
+
+### 2. Understand the change
+
+Ask whether they want a new skill or a change to an existing one. For a change, find the skill in the [README catalog](../../../README.md#catalog) and read its `SKILL.md` and `tag-skill.json` with them.
+
+Then interview, one question at a time, until you can fill in every part of a skill:
+
+1. What job does it do, and what would a person type to ask for it? Collect two or three real-sounding requests.
+2. Who uses it: TAG's operations team, a client's finance team, a client's legal team?
+3. What does it need to start, and where does each input come from (a report, a ledger, a document, the person)?
+4. What are the steps, in order, and how do you know each step is done?
+5. What does it produce, and who checks it before anyone relies on it?
+6. What can go wrong: missing data, numbers that do not agree, a tool that is not there? What should happen then?
+7. What must it never do?
+
+If the workflow copies someone else's published skill, stop: forks need licence checks and hashes ([Forking an upstream skill](../../../CONTRIBUTING.md#forking-an-upstream-skill)), so ask the contributor to bring in the code owner. If it needs a calculation script, say that scripts need tests with hand-derived fixtures and the code owner's help, and ask whether to go on without the script.
+
+Then read your summary back to the contributor: the job, the inputs with sources, the steps with completion conditions, the outputs, the review and the failure handling. Correct it until they agree. Write no file before they agree.
+
+Done when the contributor agrees with your summary.
+
+### 3. Agree the human points
+
+A **human point** is a place where the skill stops so that a named person decides or validates. Every skill needs at least one. Agree each one with the contributor, one question at a time:
+
+1. **What stops the work?** Go through each of these and ask whether it applies: a required input is missing; a difference nobody can explain; the system refuses an operation; an amount is over the organization's threshold; the output is about to leave the team.
+2. **Who decides?** Name a role, for example the controller or the client's finance lead, not a person.
+3. **What does that person receive?** The item, the evidence, and the question to answer.
+4. **What does the skill do while it waits?** It stops, or it goes on with the other items and marks this one open. It never guesses the answer.
+
+Then ask: "Which steps does a person still do by hand?" For example approving, posting, sending or signing. Each one becomes a numbered procedure step that waits for that person.
+
+Two rules for every human point:
+
+- **Thresholds come from the organization's policy.** The skill names where it reads them, for example a policy capability, and asks when they are missing. Never write a number into the skill.
+- **State what is open, not a score.** The skill says what is missing or unresolved and why. It gives no confidence percentage or score.
+
+For an edit, start from the skill's current human points. Check that each still holds after the change, and add one if the skill has none.
+
+If the contributor names no human point, explain that every skill needs a place where a person decides, and ask again. Do not go on without one.
+
+Done when there is at least one human point with all four answers, the hand steps are listed, and the contributor agrees.
+
+### 4. Make the branch
+
+Gate: `git switch develop`, `git pull --ff-only`, then `git switch -c contribute/<short-name>`, where the short name describes the change (for example `contribute/month-end-accruals`).
+
+**On the web**, the session already works on its own branch. Stay on it and make no new branch. Check that it starts from `develop`: `git fetch origin develop` and `git merge-base --is-ancestor origin/develop HEAD`. If that fails, ask the contributor to start a new session on the `develop` branch.
+
+Done when `git branch --show-current` prints the branch you will push.
+
+### 5. Write the skill
+
+- **New skill:** follow [references/new-skill.md](references/new-skill.md). It lists every file a new skill touches.
+- **Edit:** change only what the contributor asked. Then:
+  - Bump `version` in the skill's `tag-skill.json`. While the version starts with `0.`, a fix or a new feature is a patch bump (`0.1.0` to `0.1.1`) and a breaking change is a minor bump (`0.1.0` to `0.2.0`). What counts as breaking is in [package versioning](../../../packages/README.md#versioning).
+  - Add a line under `## [Unreleased]` in the `CHANGELOG.md` of every package that ships the skill. Find them with `grep -l '"<skill-name>"' packages/*/plugin.json`.
+  - Keep `tag-skill.json` in step with the text: capabilities, inputs, outputs, side effects and review conditions.
+  - Keep the human points from step 3 the same in all three places listed below.
+  - If the new text could change which requests select the skill, add a case to [tests/selection/cases.json](../../../tests/selection/cases.json).
+
+Write every human point from step 3 in three places, in the same words where you can:
+
+- **Procedure:** a numbered step at the point where the work stops. It names the role, what the role receives, and what the skill does until the role answers. Each step a person still does by hand is a numbered step that waits for that person.
+- **When something is missing or wrong:** one entry per stop condition, saying who decides and what happens meanwhile.
+- **tag-skill.json `review`:** `required` is `true`, and `conditions` has one entry per human point.
+
+Done when every file is written and each human point appears in all three places.
+
+### 6. Confirm every section
+
+Go through the skill with the contributor one part at a time. Show each part's text and ask whether it is complete and right:
+
+1. The frontmatter `description`: what the skill does, when to use it, and when not to.
+2. The context table: every input and where it comes from.
+3. The capability bindings: every capability, its status and its use.
+4. The procedure: every step with its completion condition, and the steps that wait for a person.
+5. The output: what the skill produces and the evidence behind each item.
+6. When something is missing or wrong: every stop condition, who decides, and what happens meanwhile.
+7. The `tag-skill.json` fields, said in plain words: who it is for, what it reads and writes, and its review conditions.
+
+If a part is empty, or you filled it with a guess, say so. Ask the interview question that answers it, and rewrite the part. Do not go on to the checks while any part is empty or guessed.
+
+Done when the contributor confirms every part, and the human points agree across the procedure, "When something is missing or wrong" and `review`.
+
+### 7. Run the checks
+
+Run, in order:
+
+```bash
+npm run catalog:generate
+npm run format:check && npm run lint && npm run typecheck && npm test && npm run test:smoke
+```
+
+`npm run format` fixes formatting. For any other failure, read the message, fix the skill, and run the checks again. Explain each fix to the contributor in one sentence. Fix the skill, never the check: the validator, the schemas and the tests define the contract. The only test edits a skill change makes are the pinned skill counts and name lists a new skill changes ([references/new-skill.md](references/new-skill.md)). If the same failure comes back twice, stop and ask the contributor to bring in the code owner.
+
+CI also runs Markdown lint, an offline link check, a secret scan and the Python 3.10 script tests; the pull request shows their result.
+
+Done when every command passes.
+
+### 8. Commit
+
+Show `git status` and a plain-words list of the changed files. Gate: `git add` those files, then `git commit` with a message in the repository's style:
+
+- `feat(finance): add finance-<name>, <what it does>` for a new skill.
+- `fix(finance): <what changed> in finance-<name>` for an edit.
+
+Done when `git status` is clean.
+
+### 9. Push and open the pull request
+
+Gate each command separately:
+
+1. `git push -u origin <branch>`.
+2. `gh pr create --base develop --title "<the commit subject>" --body-file <file>`, with a body that holds:
+   - first, the **ticket note**: "A back-office contributor proposed this change through the contribute-skill guide. It has no Plane ticket, because back-office contributors do not have Plane tickets. Code owner: please link a ticket, or add the `no-ticket` label." Contributors cannot add labels, so only write the request; never try to add a label;
+   - what the skill does and who uses it, in two or three sentences;
+   - the changed files;
+   - the checks run, all passing;
+   - the human points: for each, what stops the work, who decides, and the procedure step where it waits;
+   - what the reviewer should look at: the capabilities it calls, its writes and review steps, which requests should and should not select it.
+
+Give the contributor the pull request link. Tell them the code owner reviews it and decides whether to merge it. The `ticket-link` check stays red until the code owner links a ticket or adds the label; that is expected, and the contributor can ignore it.
+
+**On the web**:
+
+- Pushing uses the session's GitHub access. It works only when the Claude GitHub App is installed on `theapotheosisgroup/tag-skills`; an organization owner installs or approves it once. If the push is refused, tell the contributor this and stop.
+- `gh pr create` does not work in a cloud session. Open the pull request with the REST API instead (gate it like the others):
+
+  ```bash
+  gh api repos/theapotheosisgroup/tag-skills/pulls -f base=develop -f head="$(git branch --show-current)" -f title="<the commit subject>" -F body=@<file>
+  ```
+
+  If that fails too, ask the contributor to click **Create PR** in the session, then to replace the generated description with yours, which starts with the ticket note.
+- Read the pull request back with `gh api repos/theapotheosisgroup/tag-skills/pulls/<number>`.
+
+Done when the pull request is open against `develop`.
+
+### 10. Answer the review
+
+When the contributor comes back with review comments, read them with `gh pr view <number> --comments` (on the web: `gh api repos/theapotheosisgroup/tag-skills/pulls/<number>/comments` and `.../issues/<number>/comments`). Explain each one in plain words, make the changes they agree to, then repeat steps 6, 7 and 8 and gate `git push`. If a comment changes a human point, agree it again as in step 3. Never resolve a comment by deleting the reviewer's concern without telling the contributor.

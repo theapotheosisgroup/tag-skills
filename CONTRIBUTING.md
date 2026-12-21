@@ -4,6 +4,17 @@ Organization-wide rules for branches, pull requests, commits, reviews and testin
 
 Branch from `develop` and open pull requests against `develop` (the default branch); `main` is frozen.
 
+## Contributing without Git
+
+Finance, people and governance team members can contribute a skill without knowing Git. The [contribute-skill](.claude/skills/contribute-skill/SKILL.md) guide interviews you about the workflow, writes the skill to this contract and leads you to a pull request into `develop` for the code owner to review. You need no Plane ticket: the pull request asks the code owner to link one or to add the `no-ticket` label. It is a contributor tool, not a catalog skill: it lives outside `skills/`, and it is in no package or catalog. Use it in one of two ways:
+
+- **Claude Code**, on your computer or on the web (claude.ai/code): open this repository and ask Claude to help you create or change a skill. It runs the checks and, with your approval at each step, opens the pull request. On the web, pushing needs the Claude GitHub App installed on this repository.
+- **A Claude app chat**, on any plan with code execution turned on: turn on code execution under **Settings**, **Capabilities**, upload the guide's ZIP file as a custom skill (**Customize**, **Skills**, **+**, **Upload a skill**), then ask Claude the same thing. Claude writes the files and walks you through github.com; the checks then run on the pull request. Anyone with Git makes the upload file, `contribute-skill.zip`, from the current `develop`, and shares it:
+
+  ```bash
+  git archive --format=zip --prefix=contribute-skill/ -o contribute-skill.zip origin/develop:.claude/skills/contribute-skill
+  ```
+
 ## Before you open a pull request
 
 ```bash
