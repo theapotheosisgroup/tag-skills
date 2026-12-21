@@ -11,7 +11,7 @@ TAG's library of installable **Agent Skills**: portable workflow instructions, t
 If someone asked you to "use `https://github.com/theapotheosisgroup/tag-skills` skill builder" to build or edit a skill, do this:
 
 1. If you have a code sandbox, clone the repository there: `git clone --depth 1 https://github.com/theapotheosisgroup/tag-skills` (add `-b <branch>` when the address names a branch).
-2. Read [.claude/skills/contribute-skill/SKILL.md](.claude/skills/contribute-skill/SKILL.md) and follow it from its first question.
+2. Read [.claude/skills/contribute-skill/SKILL.md](.claude/skills/contribute-skill/SKILL.md) and follow it from its first question. A clone you made yourself means that you are on its Chat path.
 3. If you cannot clone, read the same files on github.com or on `https://raw.githubusercontent.com/theapotheosisgroup/tag-skills/develop/`. If that fails too, ask the person to upload the guide's ZIP file ([Contributing without Git](CONTRIBUTING.md#contributing-without-git)).
 
 ## Catalog

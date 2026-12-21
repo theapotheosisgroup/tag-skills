@@ -37,6 +37,8 @@ The **hand-over** is how a change reaches GitHub when Claude cannot push it: you
 
 ### 1. Check the computer and the access
 
+Code tab only. In Chat, including after you cloned the repository yourself, skip this step and follow [references/chat.md](references/chat.md).
+
 Run these before the interview, so that a problem shows now and not after an hour of work:
 
 - `git rev-parse --show-toplevel` prints the session's folder, and `git status` shows a clean tree. If it is not clean, ask the contributor what the changes are before you go on.
