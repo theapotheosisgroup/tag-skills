@@ -10,7 +10,7 @@ Skip this section in the Code tab: the session's folder holds the repository.
 
 You need the current repository to follow its contract. If you already cloned it to find this guide (README, "Skill builder"), use that clone. Otherwise, in your sandbox, run `git clone --depth 1 https://github.com/theapotheosisgroup/tag-skills`. Reading it changes nothing on GitHub.
 
-If the clone is refused (a Team or Enterprise plan can block github.com), say in plain words: "This chat cannot reach GitHub, so I cannot read the skill library myself." If you are following this guide only from the clone, stop there and ask the contributor to upload the guide's ZIP file instead (CONTRIBUTING, "Contributing without Git"). With the guide uploaded, ask the contributor to:
+If the clone is refused (a Team or Enterprise plan can block github.com), say in plain words: "This chat cannot reach GitHub, so I cannot read the skill library myself." If you are following this guide only from the clone, stop there and ask the contributor to add the skill builder from the repository link instead (CONTRIBUTING, "Contributing without Git"). With the guide uploaded, ask the contributor to:
 
 1. Open <https://github.com/theapotheosisgroup/tag-skills>.
 2. Click **Code**, then **Download ZIP**.
