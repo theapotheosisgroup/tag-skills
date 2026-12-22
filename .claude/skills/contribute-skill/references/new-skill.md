@@ -17,7 +17,7 @@ Frontmatter, and no other fields:
 name: finance-<short-name>
 description: <What it does, in the contributor's terms>. Use when <the requests from the interview>. Not for <the nearest other skill's job> (use <that skill>).
 license: UNLICENSED (TAG original).
-compatibility: <Optional: scripts it needs, or which capabilities are proposed and what it works from without them.>
+compatibility: <Optional: scripts it needs, and for each type of system it reads, that it uses a connection found at run time or else what the person gives.>
 ---
 ```
 
@@ -27,10 +27,10 @@ Body sections, in this order:
 
 1. `# <Title> (TAG)` and one paragraph on what the skill is for and its main rule.
 2. `## Context you need, and where it comes from`: a table of inputs and company facts, and their sources (SKILL.md step 2).
-3. `## Capability bindings`: a table of capability, status and use. Every capability exists in [docs/integration/capabilities.json](../../../../docs/integration/capabilities.json) and is written in backticks. Copy its status (`mapped` or `proposed`) from that file. If the workflow needs a capability that is not there, never invent one: the skill works from a file the person gives it, and the pull request asks the code owner to decide (SKILL.md step 2).
-4. `## Procedure`: numbered steps, each ending with its completion condition. Each human point from step 3 of SKILL.md is a step that stops and names the role, what the role receives and what the skill does meanwhile; each step a person does by hand waits for that person. The final human point is a hard stop (SKILL.md step 3).
-5. `## Output`: what it produces, with the evidence each item points to. For amounts, follow SKILL.md step 5: each calculated amount shows its formula in words, its inputs with their sources, its result and any marked estimate.
-6. `## When something is missing or wrong`: missing inputs, differences that do not resolve, unavailable tools, refused operations, and when review is required. Each human point has an entry here that says who decides and what happens meanwhile. Thresholds are company facts, never written as numbers.
+3. `## Capability bindings`: a table of capability, status and use. Every capability exists in [docs/integration/capabilities.json](../../../../docs/integration/capabilities.json) and is written in backticks. Copy its status (`mapped` or `proposed`) from that file: it is the library's status today, and it never takes a read out of the skill. If the workflow needs a capability that is not there, never invent one: the skill works from a file the person gives it, and the pull request asks the code owner to decide (SKILL.md step 2).
+4. `## Procedure`: numbered steps, each ending with its completion condition. Each human point from step 3 of SKILL.md is a step that stops and names the role, what the role receives and what the skill does meanwhile; each step a person does by hand waits for that person. The final human point is a hard stop (SKILL.md step 3). Each type of system it reads follows the five rules of SKILL.md step 5.
+5. `## Output`: what it produces, with the evidence each item points to. For amounts, follow SKILL.md step 5: each calculated amount shows its formula in words, its inputs with their sources, its result and any marked estimate. Each amount says whether it came from a connection or from the person.
+6. `## When something is missing or wrong`: missing inputs, differences that do not resolve, no connection of the type needed, refused operations, and when review is required. Each human point has an entry here that says who decides and what happens meanwhile. Thresholds are company facts, never written as numbers.
 7. `## References`, only if the skill has `references/` files. Links stay inside the skill's folder.
 
 ## 3. Write tag-skill.json

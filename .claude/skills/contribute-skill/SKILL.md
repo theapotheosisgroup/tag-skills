@@ -78,13 +78,13 @@ Then interview, one question at a time, until you can fill in every part of a sk
 7. What can go wrong: missing data, numbers that do not agree, a tool that is not there? What should happen then?
 8. What must it never do?
 
-Right after the answer to question 4, look up each integration or connector in [docs/integration/capabilities.json](../../../docs/integration/capabilities.json) by what the skill must read or change there, never by its name. A capability covers an integration or connector only if its `kind` matches: a read capability does not cover a change. Tell the contributor, for each one, in plain words:
+Right after the answer to question 4, look up each integration or connector in [docs/integration/capabilities.json](../../../docs/integration/capabilities.json) by what the skill must read or change there, never by its name. A capability covers an integration or connector only if its `kind` matches: a read capability does not cover a change. Tell the contributor, for each one, in plain words, that this is the library's status today and that the skill checks again each time it runs (step 5):
 
 - **Works today**: a capability with status `mapped` covers it, because a TAG tool provides it. Name what it does in plain words. Nobody has run it live from this library yet, so say that the first real run confirms it.
-- **Not connected yet**: the capability has status `proposed`. Until it is connected, the skill works from a report or file the person gives it.
-- **Not in the list**: no capability covers it, and the skill cannot name one that is not there. The code owner must decide. Until then, the skill works from a report or file the person gives it, and the pull request names the gap.
+- **Not connected yet**: the capability has status `proposed`, so no TAG tool provides it yet. A company can still have its own connection of that type, so the skill looks for one each time it runs, and asks for a report, a file or typed values when there is none.
+- **Not in the list**: no capability covers it, and the skill cannot name one that is not there. The code owner must decide, and the pull request names the gap. For a read, the skill still looks for a connection of that type each time it runs, as for "Not connected yet".
 
-Never promise a connection because an integration or connector has a familiar name. The contributor may answer with product names, but the skill text names the type of system, such as "the accounting system", and its capabilities, never a product: which product a company uses is a company fact. A change through an integration or connector is a write: it waits for a person's approval (step 3), and the skill still never posts, sends or approves itself.
+A status is never a reason to take a connection out of the skill: keep every capability it needs, whatever its status. Never promise a connection because an integration or connector has a familiar name. The contributor may answer with product names, but the skill text names the type of system, such as "the accounting system", and its capabilities, never a product: which product a company uses is a company fact. A change through an integration or connector is a write: it waits for a person's approval (step 3), and the skill still never posts, sends or approves itself.
 
 **Company facts** are read at run time, never written into the skill. The skill lists each one in "Context you need, and where it comes from" and reads it through `tag.knowledge.read` (mapped: the facts kept in the company's knowledge) or `tag.policy.reporting.read` (proposed: the reporting framework, accounting policies, materiality and review thresholds), each only for what its description in capabilities.json covers. When a fact is missing, or its capability is still proposed, the skill asks the person and never guesses.
 
@@ -98,7 +98,7 @@ At the end of the interview, list the open questions. If one concerns the steps,
 
 If the workflow copies someone else's published skill, stop and ask the contributor to bring in the code owner ([forking](../../../CONTRIBUTING.md#forking-an-upstream-skill)). If it needs a calculation script, say that scripts need tests with hand-derived fixtures and the code owner's help, and ask whether to go on without one.
 
-Then read your summary back to the contributor: the job, the inputs with sources, who or what uses the result next, the integrations or connectors with the status of each one, the steps with completion conditions, the outputs, the review and the failure handling. Correct it until they agree. Write no file before they agree.
+Then read your summary back to the contributor: the job, the inputs with sources, who or what uses the result next, the integrations or connectors with the library's status of each one, the steps with completion conditions, the outputs, the review and the failure handling. Correct it until they agree. Write no file before they agree.
 
 Done when the contributor agrees with your summary and no open question concerns the steps, the output or a human point.
 
@@ -156,7 +156,17 @@ If the skill produces amounts, its output shows each one so that an accountant c
 - **An amount copied from a document:** its source only.
 - **A missing input or formula:** the item stays open with what is needed. The skill never estimates silently.
 
-Done when every file is written, each human point appears in all three places, and every amount in the output shows its calculation or its source.
+For a new skill, write these rules for **each type of system it reads**, such as the accounting system, payroll or the bank, in the procedure, "When something is missing or wrong" and the output. Name the type of system, never a provider. [governance-concierge](../../../skills/governance/governance-concierge/SKILL.md) uses the organization's own connectors the same way.
+
+1. At each run, look for a tool in the conversation that reads this type of system, whatever the provider. The library's status in the capability table does not decide this.
+2. If one exists, use it for reads only. Before using a figure from it, show the connected company and the period, and have the person confirm both. If more than one connection matches, the person chooses one.
+3. If none exists, or it does not hold the data, ask the person for a report, a file or typed values.
+4. If a call is refused, report it and stop that path ([capability contract](../../../docs/integration/capability-contract.md)). Never try another tool. Go on only with data the person gives.
+5. The output says, for each amount, whether it came from a connection or from the person.
+
+Writes do not change: a change in a system goes only through an authorized capability, after the review of step 3.
+
+Done when every file is written, each human point appears in all three places, a new skill follows the five rules above for each type of system it reads, and every amount in the output shows its calculation or its source.
 
 ### 6. Try it once
 
@@ -172,7 +182,7 @@ Go through the skill with the contributor one part at a time. Show each part's t
 
 1. The frontmatter `description`: what the skill does, when to use it, and when not to.
 2. The context table: every input and company fact, and where it comes from. Search the whole text for fixed values (an amount, a percentage, a date, an account number); each one becomes a company fact.
-3. What the skill must reach: the integrations or connectors agreed in step 2, now as capability names. Ask whether anything changed since then. Look up a new integration or connector as in step 2.
+3. What the skill must reach: the integrations or connectors agreed in step 2, now as capability names with the library's status today. Ask whether anything changed since then. Look up a new integration or connector as in step 2. Check that each type of system it reads follows the five rules of step 5.
 4. The procedure: every step with its completion condition, and the steps that wait for a person.
 5. The output: what the skill produces and the evidence behind each item, including how each calculated amount is shown.
 6. When something is missing or wrong: every stop condition, who decides, and what happens meanwhile.
