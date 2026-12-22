@@ -170,7 +170,7 @@ Done when every file is written, each human point appears in all three places, a
 
 ### 6. Try it once
 
-Play the written skill on a small made-up case with the contributor: made-up inputs, each procedure step, each stop at a human point, and the output. Use no real client name or figure. Ask: "Is this what you would expect from a careful colleague? What is wrong or missing?" Correct the skill and try again until they agree. If the output has calculated amounts, ask the contributor to recalculate one of them from what the output shows.
+Play the written skill on a small made-up case with the contributor: made-up inputs, each procedure step, each stop at a human point, and the output. Use no real client name or figure. Ask: "Is this what you would expect from a careful colleague? What is wrong or missing?" Correct the skill and try again until they agree. If the skill reads a type of system, play three short cases: a connection that the person confirms, no connection, and a refused call. If the output has calculated amounts, ask the contributor to recalculate one of them from what the output shows.
 
 For a skill that supports a recurring process, then ask: "Have you tried this on a finished month or period, or can you try it now? We compare its result with what really happened." It is optional and never blocks. Real data stays in the contributor's private chat or session, never in the repository folder: no name, figure or document from it enters a file, the ZIP or the pull request. If the results differ, correct the skill as for the made-up case. Note only how many finished periods were tried.
 
