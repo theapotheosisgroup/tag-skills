@@ -71,7 +71,7 @@ Then interview, one question at a time, until you can fill in every part of a sk
 
 1. What job does it do, and what would a person type to ask for it? Collect two or three real-sounding requests.
 2. Who uses it: TAG's operations team, a client's finance team, a client's legal team?
-3. What does it need to start, and where does each input come from (a report, a ledger, a document, the person, or another task or skill that runs before it)? Which facts about the company does it need, for example the fiscal year-end, the currency, materiality, review limits, the main accounts, KPI targets or which accounting system the company uses?
+3. What does it need to start, and where does each input come from (a report, a ledger, a document, the person, or another task or skill that runs before it)? Which facts about the company does it need, for example the fiscal year-end, the currency, materiality, review limits, the main accounts, KPI targets or which systems the company uses (accounting, payroll, bank)?
 4. Which integrations or connectors does it need? For example Xero, QuickBooks, Slack, Teams, Outlook, a shared drive or payroll. Name only the ones it really needs, and say for each one if the skill only reads it or also has to change something in it.
 5. What are the steps, in order, and how do you know each step is done?
 6. What does it produce, who or what uses it next, and who checks it before anyone relies on it? If it produces amounts, also ask how each amount is calculated and what the reviewer needs to see to check it. Skip the amount part for a skill with no amounts.
@@ -84,9 +84,9 @@ Right after the answer to question 4, look up each integration or connector in [
 - **Not connected yet**: the capability has status `proposed`. Until it is connected, the skill works from a report or file the person gives it.
 - **Not in the list**: no capability covers it, and the skill cannot name one that is not there. The code owner must decide. Until then, the skill works from a report or file the person gives it, and the pull request names the gap.
 
-Never promise a connection because an integration or connector has a familiar name. The contributor may answer with product names, but the skill text names the type of system, such as "the accounting system", and its capabilities, never a product: which product a company uses is a company fact.
+Never promise a connection because an integration or connector has a familiar name. The contributor may answer with product names, but the skill text names the type of system, such as "the accounting system", and its capabilities, never a product: which product a company uses is a company fact. A change through an integration or connector is a write: it waits for a person's approval (step 3), and the skill still never posts, sends or approves itself.
 
-**Company facts** are read at run time, never written into the skill. The skill lists each one in "Context you need, and where it comes from" and reads it through `tag.knowledge.read` (mapped: the facts kept in the company's knowledge) or `tag.policy.reporting.read` (proposed: the reporting framework, accounting policies, materiality and review thresholds), each only for what its description in capabilities.json covers. When a fact is missing, the skill asks the person and never guesses. A change through an integration or connector is a write: it waits for a person's approval (step 3), and the skill still never posts, sends or approves itself.
+**Company facts** are read at run time, never written into the skill. The skill lists each one in "Context you need, and where it comes from" and reads it through `tag.knowledge.read` (mapped: the facts kept in the company's knowledge) or `tag.policy.reporting.read` (proposed: the reporting framework, accounting policies, materiality and review thresholds), each only for what its description in capabilities.json covers. When a fact is missing, or its capability is still proposed, the skill asks the person and never guesses.
 
 When the contributor answers "I don't know":
 
@@ -109,13 +109,13 @@ Ask one question at a time. A **human point** is a place where the skill stops s
 1. **What stops the work?** Go through each of these and ask whether it applies: a required input is missing; a difference nobody can explain; the system refuses an operation; an amount is over the organization's threshold; the output is about to leave the team.
 2. **Who decides?** Name a role, for example the controller or the client's finance lead, not a person.
 3. **What does that person receive?** The item, the evidence, and the question to answer.
-4. **What does the skill do while it waits?** It stops, or it goes on with the other items and marks this one open. It never guesses the answer. The final human point is a hard stop: without an explicit answer from the named role, the skill gives no final output and hands nothing to the next skill. Silence is not approval, and everything until then is marked as a draft.
+4. **What does the skill do while it waits?** At an earlier human point, it stops, or it goes on with the other items and marks this one open. It never guesses the answer. The final human point is a hard stop: without an explicit answer from the named role, the skill gives no final output and hands nothing to the next skill. Silence is not approval, and everything until then is marked as a draft.
 
 Then ask: "Which steps does a person still do by hand?" For example approving, posting, sending or signing. Each one becomes a numbered procedure step that waits for that person.
 
 Two rules for every human point:
 
-- **Thresholds are company facts** (step 2). Never write a number into the skill.
+- **Thresholds are company facts**, read at run time as step 2 says. Never write a number into the skill.
 - **State what is open, not a score.** The skill says what is missing or unresolved and why. It gives no confidence percentage or score.
 
 For an edit, check that each current human point still holds. If the skill has none, agree one as above, and name it first in the pull request, because the change is then larger than the request.
@@ -192,7 +192,7 @@ npm run catalog:generate
 npm run format:check && npm run lint && npm run typecheck && npm test && npm run test:smoke
 ```
 
-For a failure, fix the skill, never the check, explain the fix in one sentence and run the checks again. The only test edits are the pinned names and counts of a new skill ([references/new-skill.md](references/new-skill.md)). If the same failure comes back twice, ask the contributor to bring in the code owner.
+For a failure, fix the skill, never the check, explain the fix in one sentence and run the checks again. The only test edits are the pinned names and counts of a new skill ([references/new-skill.md](references/new-skill.md)). If the same failure comes back twice, stop and ask the contributor to bring in the code owner.
 
 Done when every command passes.
 
@@ -224,7 +224,7 @@ Gate each command separately:
 
 If the push is refused, do not try another way to push. Tell the contributor that nothing is lost, and use the hand-over with the files you already wrote.
 
-Give the contributor the pull request link. The code owner reviews and merges it; the contributor never clicks **Merge pull request**. A red `ticket-link` check is expected until the code owner links a ticket or adds the label.
+Give the contributor the pull request link. Tell them that the code owner reviews and merges it, and never to click **Merge pull request** themselves. A red `ticket-link` check is expected until the code owner links a ticket or adds the label.
 
 Done when the pull request is open against `develop`.
 
