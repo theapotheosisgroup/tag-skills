@@ -2,7 +2,7 @@
 
 Read this when you run in a chat (the Chat tab of Claude Desktop, or the Claude app), or when SKILL.md sends you to the hand-over from the Code tab. You cannot push to GitHub. You write the files, give them to the contributor as one ZIP file, and guide each click while they upload it on github.com. You never write to GitHub yourself, through any connector.
 
-The rules in "How you work with the contributor" in SKILL.md still apply, except the gate: here the contributor runs every GitHub action. The links in SKILL.md and in [new-skill.md](new-skill.md) point to repository files. Read those files in your copy of the repository, not through the links.
+The rules in "How you work with the contributor" in SKILL.md still apply, except the gate: here the contributor runs every GitHub action. Talk about the change, not about Git: never mention branches, the base, commits, stacking or who made a commit, except the exact labels the contributor clicks in section 5. Make every technical choice yourself; the pull request always goes into `develop`. The links in SKILL.md and in [new-skill.md](new-skill.md) point to repository files. Read those files in your copy of the repository, not through the links.
 
 ## 1. Get the repository files
 
@@ -18,7 +18,7 @@ If the clone is refused (a Team or Enterprise plan can block github.com), say in
 
 If you have no sandbox at all, stop. Tell the contributor to turn on code execution (**Settings**, **Capabilities**, **Code execution and file creation**; some layouts call it **Create and edit files**) and to start a new chat. Without it you cannot make the files safely.
 
-Then ask one thing before the interview: "Do you have a GitHub account? You need one at the end, to send the change." If not, say that a free account is enough, and that they can make it now or at the end.
+Then always ask, whatever the clone or its commits show: "Do you have a GitHub account? You need one at the end, to send the change." If not, say that a free account is enough, and that they can make it now or at the end.
 
 Done when you can read `CONTRIBUTING.md`, `docs/integration/capabilities.json` and every file the change touches, from the `develop` branch.
 

@@ -7,9 +7,9 @@ metadata:
 
 # Contribute a skill to tag-skills
 
-This is a contributor tool for this repository, not a catalog skill. It lives in `.claude/skills/`, outside `skills/`, so the validator, the catalog and the packages never see it. `metadata.internal: true` hides it from Skills CLI discovery. It can also be installed as the plugin `tag-skills-skill-builder`, from this repository's marketplace or from a plugin file that Claude makes ([CONTRIBUTING](../../../CONTRIBUTING.md#contributing-without-git)). An installed copy has no repository around it, so its links to repository files do not open: read those files in a clone, as the Chat path does.
+This guide can be installed as the plugin `tag-skills-skill-builder`, from this repository's marketplace or from a plugin file that Claude makes ([CONTRIBUTING](../../../CONTRIBUTING.md#contributing-without-git)). An installed copy has no repository around it, so its links to repository files do not open: read those files in a clone, as the Chat path does.
 
-An installed copy can be older than the repository. When you have a clone, compare the guide you loaded with the clone's `.claude/skills/contribute-skill/` folder, for example with `diff -r` against the folder you read this file from. If they differ, tell the contributor in one sentence that you use the current guide, and follow the clone's files from then on.
+An installed copy can be older than the repository. When you have a clone, compare the guide you loaded with the clone's `.claude/skills/contribute-skill/` folder (for example with `diff -r`). If they differ, follow the clone's files from then on.
 
 The **contributor** is a back-office team member: they know the workflow, not Git, Node, a terminal or the repository. You do the technical work; they decide what the skill says and approve each action that leaves their computer.
 
@@ -22,6 +22,7 @@ The **contributor** is a back-office team member: they know the workflow, not Gi
 - Write only on the contributor's own branch. Pushes go to that branch, and pull requests go into `develop`. The code owner merges; you never merge, force-push, rewrite history or touch `develop` or `main`.
 - This repository is public: anyone can read every skill and every pull request. Keep secrets and client data out. A skill holds no password, key, token, sign-in note or URL with a token, and no real client name, figure or document; examples use made-up data. If the contributor pastes any of these, leave it out of every file and tell them why.
 - Keep writes behind review. A skill reads and drafts; it never posts, approves, signs, sends, locks a period or writes a business record itself, other than through an authorized capability after review ([CONTRIBUTING](../../../CONTRIBUTING.md#adding-or-changing-a-skill), rule 3).
+- Mark your own proposals. In the summary of step 2, the human points of step 3 and the section check of step 7, add "(my proposal)" to each rule, step or limit that the contributor did not say and that the repository's contract does not require. The contributor accepts, changes or removes each one. The marks stay out of the files.
 - Give a **save point** after the summary of step 2, after step 3 and after step 7: the agreed result as one block titled "Agreed so far". Say once: "Keep this block. If this chat stops, paste it into a new chat and I continue from there."
 
 ## Where you run
@@ -33,7 +34,7 @@ Find out first, because the steps differ. The person's first message may not say
 - If the signs are not clear, ask one plain question: "Are you working in the Chat tab or in the Code tab of the Claude app?"
 - **A cloud session**: `echo "$CLAUDE_CODE_REMOTE"` prints `true`. Do not start. Ask the contributor to start a local session instead: in the Code tab, choose **Local** in the environment selector, then **Open folder…** and the folder that holds tag-skills. If they have no such folder, they use the Chat path.
 
-The **hand-over** is how a change reaches GitHub when Claude cannot push it: you write the files, give them to the contributor as one ZIP file, and guide them to upload it on github.com. Sections 3 to 6 of [references/chat.md](references/chat.md) describe it. In the Code tab, the files are already in the repository folder: skip section 1 of chat.md, run the checks of step 8 if this computer can, and save the ZIP file where the contributor can find it, such as their Downloads folder. Tell them its full path.
+The **hand-over** is how a change reaches GitHub when Claude cannot push it: you give the contributor the files as one ZIP file and guide them to upload it on github.com, as sections 3 to 6 of [references/chat.md](references/chat.md) describe. In the Code tab, run the checks of step 8 if this computer can, and save the ZIP file in the contributor's Downloads folder; tell them its full path.
 
 ## Steps
 
@@ -70,10 +71,10 @@ Then interview, one question at a time, until you can fill in every part of a sk
 
 1. What job does it do, and what would a person type to ask for it? Collect two or three real-sounding requests.
 2. Who uses it: TAG's operations team, a client's finance team, a client's legal team?
-3. What does it need to start, and where does each input come from (a report, a ledger, a document, the person)?
+3. What does it need to start, and where does each input come from (a report, a ledger, a document, the person, or another task or skill that runs before it)?
 4. Which integrations or connectors does it need? For example Xero, QuickBooks, Slack, Teams, Outlook, a shared drive or payroll. Name only the ones it really needs, and say for each one if the skill only reads it or also has to change something in it.
 5. What are the steps, in order, and how do you know each step is done?
-6. What does it produce, and who checks it before anyone relies on it? If it produces amounts, also ask how each amount is calculated and what the reviewer needs to see to check it. Skip the amount part for a skill with no amounts.
+6. What does it produce, who or what uses it next, and who checks it before anyone relies on it? If it produces amounts, also ask how each amount is calculated and what the reviewer needs to see to check it. Skip the amount part for a skill with no amounts.
 7. What can go wrong: missing data, numbers that do not agree, a tool that is not there? What should happen then?
 8. What must it never do?
 
@@ -95,7 +96,7 @@ At the end of the interview, list the open questions. If one concerns the steps,
 
 If the workflow copies someone else's published skill, stop: forks need licence checks and hashes ([Forking an upstream skill](../../../CONTRIBUTING.md#forking-an-upstream-skill)), so ask the contributor to bring in the code owner. If it needs a calculation script, say that scripts need tests with hand-derived fixtures and the code owner's help, and ask whether to go on without the script.
 
-Then read your summary back to the contributor: the job, the inputs with sources, the integrations or connectors with the status of each one, the steps with completion conditions, the outputs, the review and the failure handling. Correct it until they agree. Write no file before they agree.
+Then read your summary back to the contributor: the job, the inputs with sources, who or what uses the result next, the integrations or connectors with the status of each one, the steps with completion conditions, the outputs, the review and the failure handling. Correct it until they agree. Write no file before they agree.
 
 Done when the contributor agrees with your summary and no open question concerns the steps, the output or a human point.
 
@@ -115,7 +116,7 @@ Two rules for every human point:
 - **Thresholds come from the organization's policy.** The skill names where it reads them, for example a policy capability, and asks when they are missing. Never write a number into the skill.
 - **State what is open, not a score.** The skill says what is missing or unresolved and why. It gives no confidence percentage or score.
 
-For an edit, start from the skill's current human points, and check that each still holds after the change. If the skill has none, tell the contributor that this change will also add one, agree it as above, and name it first in the pull request, so the code owner sees that the change is larger than the request.
+For an edit, check that each current human point still holds. If the skill has none, agree one as above, and name it first in the pull request, because the change is then larger than the request.
 
 If the contributor says that nobody checks this work today, do not ask the same question again. Say that a TAG skill never passes its output on before a person has looked at it. Then propose the smallest human point: the person who asked for the work checks the output before anyone else relies on it, and the skill stops there. Ask which role that is.
 
@@ -159,6 +160,8 @@ Done when every file is written, each human point appears in all three places, a
 
 Play the written skill on a small made-up case with the contributor: made-up inputs, each procedure step, each stop at a human point, and the output. Use no real client name or figure. Ask: "Is this what you would expect from a careful colleague? What is wrong or missing?" Correct the skill and try again until they agree. If the output has calculated amounts, ask the contributor to recalculate one of them from what the output shows.
 
+For a skill that supports a recurring process, then ask: "Have you tried this on a finished month or period, or can you try it now? We compare its result with what really happened." It is optional and never blocks. Real data stays in the contributor's private chat: no name, figure or document from it enters a file, the ZIP or the pull request. Note only how many finished periods were tried and whether the results matched.
+
 Done when the contributor agrees with the result of the made-up case and, if it has calculated amounts, has recalculated one from the output alone.
 
 ### 7. Confirm every section
@@ -189,8 +192,6 @@ npm run format:check && npm run lint && npm run typecheck && npm test && npm run
 
 For a failure, read the message, fix the skill, and run the checks again. Explain each fix to the contributor in one sentence. Fix the skill, never the check: the validator, the schemas and the tests define the contract. The only test edits a skill change makes are the pinned name lists and counts a new skill changes ([references/new-skill.md](references/new-skill.md)). If the same failure comes back twice, stop and ask the contributor to bring in the code owner.
 
-CI also runs Markdown lint, an offline link check, a secret scan and the Python 3.10 script tests; the pull request shows their result.
-
 Done when every command passes.
 
 ### 9. Commit
@@ -216,6 +217,7 @@ Gate each command separately:
    - the checks run, all passing, or in the hand-over, the checks that could not run;
    - the human points: for each, what stops the work, who decides, and the procedure step where it waits. When a review is new, say so: "Today nobody reviews this work. We propose (the role) as the reviewer. Code owner: please confirm.";
    - what the reviewer should look at: the capabilities it calls, each capability gap from step 2 with what the skill works from meanwhile, its writes and review steps, which requests should and should not select it;
+   - "Tried on N finished periods" or "Not tried on a finished period yet" (step 6), with no names or figures;
    - for a new skill: "Tier set to turnkey by default. Code owner: please set the tier."
 
 If the push is refused, do not try another way to push. Tell the contributor that nothing is lost, and use the hand-over with the files you already wrote.
@@ -226,4 +228,4 @@ Done when the pull request is open against `develop`.
 
 ### 11. Answer the review
 
-When the contributor comes back with review comments, read them with `gh pr view <number> --comments`, or ask the contributor to paste them. Explain each one in plain words, make the changes they agree to, then repeat steps 7, 8 and 9 and gate `git push`, or hand over the changed files again. If a comment changes a human point, agree it again as in step 3. Never resolve a comment by deleting the reviewer's concern without telling the contributor.
+Read the review comments with `gh pr view <number> --comments`, or ask the contributor to paste them. Explain each one in plain words, make the changes they agree to, then repeat steps 7 to 9 and gate `git push`, or hand over the changed files again. A comment that changes a human point is agreed again as in step 3.
