@@ -1,0 +1,13 @@
+{
+  "name": "tag-skills",
+  "owner": { "name": "The Apotheosis Group" },
+  "description": "The tag-skills skill builder: a guide that helps a back-office team member add or change a skill in TAG's skill library.",
+  "plugins": [
+    {
+      "name": "tag-skills-skill-builder",
+      "source": "./.claude/skills/contribute-skill",
+      "description": "The tag-skills skill builder. Interviews you about a back-office workflow, writes the skill to the tag-skills contract and leads you to a pull request for the code owner to review.",
+      "skills": ["./"]
+    }
+  ]
+}

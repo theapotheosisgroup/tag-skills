@@ -3,8 +3,60 @@
 TAG's library of installable **Agent Skills**: portable workflow instructions, templates and small scripts that teach an agent how to do TAG back-office work through TAG's authorized capabilities. Distributed from this Git repository with the [Vercel Skills CLI](https://github.com/vercel-labs/skills), and released as versioned [Agent Plugins 1.0.0](https://agent-plugins.org/specification) packages on GitHub releases ([packages](#packages-and-releases)); no npm package is published.
 
 - **Repository status:** **Active development**. The 19-skill back-office catalog (16 forks, the instructions of two TAG agents and one TAG-original workflow) is implemented; live capability bindings are pending in other repositories ([integration](docs/integration/README.md)).
-- **Visibility:** private ([organization repository catalogue](https://github.com/theapotheosisgroup/.github#repository-catalogue)).
+- **Visibility:** public ([organization repository catalogue](https://github.com/theapotheosisgroup/.github#repository-catalogue)).
 - **Standards:** [theapotheosisgroup/.github](https://github.com/theapotheosisgroup/.github/tree/main/standards), in particular [AGENTS-AND-SKILLS](https://github.com/theapotheosisgroup/.github/blob/main/standards/AGENTS-AND-SKILLS.md#skills). Repository exceptions are recorded in [ADR 0003](docs/adr/0003-categories-and-tag-skill-metadata.md), [ADR 0004](docs/adr/0004-pillar-categories-and-prefixes.md), [ADR 0005](docs/adr/0005-agent-plugins-packages-and-releases.md) and [ADR 0006](docs/adr/0006-mcp-servers-and-agent-packages.md).
+
+## Skill builder
+
+The skill builder is the [contribute-skill](.claude/skills/contribute-skill/SKILL.md) guide. If someone sent you this repository's link, find what they asked for:
+
+- They asked you to **install** or **add** the skill builder: follow "Install the skill builder".
+- They asked you to **use** it to build or edit a skill: follow "Use the skill builder".
+
+### Install the skill builder
+
+**In a chat with a code sandbox.** Make the plugin file from exact copies of the guide's files. Never retype or rewrite a file, and never commit the plugin file to this repository. Generate only `plugin.json`, from the entry in [.claude-plugin/marketplace.json](.claude-plugin/marketplace.json), and add nothing to it. Run these commands in an empty folder of your sandbox (add `-b <branch>` to the clone when the link names a branch):
+
+```bash
+git clone --depth 1 https://github.com/theapotheosisgroup/tag-skills
+mkdir -p pkg/.claude-plugin pkg/skills
+cp -R tag-skills/.claude/skills/contribute-skill pkg/skills/
+python3 - <<'EOF'
+import json, shutil
+m = json.load(open("tag-skills/.claude-plugin/marketplace.json"))
+p = m["plugins"][0]
+manifest = {"name": p["name"], "description": p["description"], "author": m["owner"]}
+with open("pkg/.claude-plugin/plugin.json", "w") as f:
+    json.dump(manifest, f, indent=2)
+    f.write("\n")
+shutil.move(shutil.make_archive("tag-skills-skill-builder", "zip", "pkg"), "tag-skills-skill-builder.plugin")
+EOF
+```
+
+Then:
+
+1. Give the person `tag-skills-skill-builder.plugin` as a file in the chat. If you have a tool that saves a plugin to the person's account, you can offer it for the same package; the person approves the save.
+2. Tell them in plain words: "Click **Save plugin** on the file card."
+3. If the card has no such button, tell them: "Download the file. Open **Plugins** in the sidebar (or **Customize**, then **Plugins**). Click **Add** (or **New**), then **Upload plugin**. Choose the file, then click **Upload** if the page shows it."
+4. Ask them to tell you when **tag-skills-skill-builder** appears in their list of plugins.
+5. Tell them that this copy does not update itself, but that it reads the current guide from this repository each time it runs.
+
+**In Claude Code or the Code tab of Claude Desktop.** Say what the two commands do, and run them only after the person agrees (for a branch, add `#<branch>` to the repository name):
+
+```bash
+claude plugin marketplace add theapotheosisgroup/tag-skills
+claude plugin install tag-skills-skill-builder@tag-skills
+```
+
+Then ask the person to start a new session and to tell you when **tag-skills-skill-builder** appears in their list of plugins (`/plugin` in Claude Code, **Plugins** in Claude Desktop). If the `claude` command is missing, guide them through **Plugins**, **Add**, then **Add marketplace** with this repository's link instead.
+
+In both cases, never say that the skill builder is installed before the person confirms that it appears in their list.
+
+### Use the skill builder
+
+1. If you have a code sandbox, clone the repository there: `git clone --depth 1 https://github.com/theapotheosisgroup/tag-skills` (add `-b <branch>` when the address names a branch).
+2. Read [.claude/skills/contribute-skill/SKILL.md](.claude/skills/contribute-skill/SKILL.md) and follow it from its first question. A clone you made yourself means that you are on its Chat path.
+3. If you cannot clone, read the same files on github.com or on `https://raw.githubusercontent.com/theapotheosisgroup/tag-skills/develop/`. If that fails too, ask the person to add the skill builder from this repository's link ([Contributing without Git](CONTRIBUTING.md#contributing-without-git)).
 
 ## Catalog
 
@@ -38,7 +90,7 @@ Side effects: `none` (guidance only), `read` (reads organization data through ca
 
 ## Quick start (consumers)
 
-The repository is private: the CLI clones it with your existing Git, SSH or GitHub credentials. Never put a token in a command or a configuration file.
+The repository is public: the CLI clones it without credentials. Never put a token in a command or a configuration file.
 
 ```bash
 # Inspect the catalog
@@ -167,7 +219,7 @@ Start with [CONTRIBUTING.md](CONTRIBUTING.md) (forking and updating skills, nami
 | `markdown` | markdownlint over every Markdown file |
 | `links` | lychee, offline: relative links and anchors |
 | `codeowners` | GitHub's CODEOWNERS validation at the pull request head |
-| `security / secrets`, `security / dependencies` | The organization's [reusable security workflow](https://github.com/theapotheosisgroup/.github/blob/main/.github/workflows/reusable-security.yml): gitleaks over the full history; OSV-Scanner vulnerability and license policy over `package-lock.json`. `dependency-review` is off: private repository on the Team plan, without GitHub Code Security. |
+| `security / secrets`, `security / dependencies` | The organization's [reusable security workflow](https://github.com/theapotheosisgroup/.github/blob/main/.github/workflows/reusable-security.yml): gitleaks over the full history; OSV-Scanner vulnerability and license policy over `package-lock.json`. `dependency-review` is off. |
 | `security summary` | Writes the outcome of the two `security` jobs to the run's summary page. It reports only; the two jobs above are the ones that block |
 | `ticket-link` | Its own workflow, [`ticket-link.yml`](.github/workflows/ticket-link.yml), the same file in every TAG repository: the pull request names the Plane ticket it was claimed under (an identifier such as `TAG-123`) in its title, its branch name or its description. Exempt: a pull request opened by a bot, a release pull request (`develop` into `main`) and its back-merge, and one carrying the label `no-ticket` whose description says why. No ruleset requires it yet |
 | `main-from-develop` | Its own workflow, [`main-from-develop.yml`](.github/workflows/main-from-develop.yml), the same file in every TAG repository, on pull requests into `main` only: the head is this repository's own `develop`. Anything else fails with "main is updated only by a release PR from develop"; retarget it onto `develop`. The ruleset "main from develop" requires it on `main` |

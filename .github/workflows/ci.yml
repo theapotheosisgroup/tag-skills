@@ -133,7 +133,7 @@ jobs:
           fi
 
   # gitleaks over the full history; OSV-Scanner vulnerabilities and license policy over package-lock.json.
-  # dependency-review stays off: private repository on the Team plan, without GitHub Code Security.
+  # dependency-review stays off.
   security:
     name: security
     permissions:

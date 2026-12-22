@@ -2,6 +2,8 @@
 
 How to install skills from this repository, which agent clients are tested, and what installation does not do.
 
+To install the skill builder (the contributor guide), follow [Skill builder](../README.md#skill-builder) in the README instead.
+
 ## Commands
 
 Skills install with the [Vercel Skills CLI](https://github.com/vercel-labs/skills). This repository tests version `1.9.0` (published on npm on 2026-11-16, engine `node >=22.20.0`), pinned in [`package.json`](../package.json). Use it for reproducible installs; `@latest` is fine for a quick look.
