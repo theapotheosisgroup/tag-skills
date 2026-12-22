@@ -8,14 +8,14 @@ Branch from `develop` and open pull requests against `develop` (the default bran
 
 Finance, people and governance team members can contribute a skill without knowing Git. The [contribute-skill](.claude/skills/contribute-skill/SKILL.md) guide interviews you about the workflow, writes the skill to this contract and leads you to a pull request into `develop` for the code owner to review. You need no Plane ticket: the pull request asks the code owner to link one or to add the `no-ticket` label. It is a contributor tool, not a catalog skill: it lives outside `skills/`, and it is in no package or catalog. Use it in the Claude Desktop app, in one of two ways:
 
-- **The Code tab**, which needs a Pro, Max, Ultra, Team or Enterprise plan. Start a local session: choose **Local** in the environment selector, then **Open folder…** and the folder that holds this repository. Opening the folder loads the guide, so a plain sentence is enough: "Help me add a skill for our month-end accruals." At the start, Claude checks whether this computer can run the checks and send the change to GitHub. If it can, Claude runs the checks and, with your approval at each step, opens the pull request. If it cannot, you install nothing: Claude writes the files and guides you to add them on github.com, as in a chat. Use a local session, not a cloud one. If you have no such folder, use the Chat tab.
+- **The Code tab**, which needs a Pro, Max, Ultra, Team or Enterprise plan. Start a local session: choose **Local** in the environment selector, then **Open folder…** and the folder that holds this repository. Opening the folder loads the guide, so a plain sentence is enough: "Help me add a skill for our month-end accruals." At the start, Claude checks whether this computer can run the checks and send the change to GitHub. If it can, Claude runs the checks and, after one yes from you, opens a draft pull request, from your own copy of the repository (a fork) if you cannot change this one. If it cannot, you install nothing: Claude writes the files and guides you to add them on github.com, as in a chat. Use a local session, not a cloud one. If you have no such folder, use the Chat tab.
 - **The Chat tab** (or the Claude app), on any plan. The chat needs code execution, which is on by default (**Settings**, **Capabilities**, **Code execution and file creation**; some layouts call it **Create and edit files**). Start a new chat with this sentence:
 
   ```text
   use https://github.com/theapotheosisgroup/tag-skills skill builder to build / edit skills for tag-skills
   ```
 
-  Claude reads the guide from the repository, interviews you, writes the files, gives you one ZIP file and walks you through uploading it on github.com, where you need a free GitHub account; the checks then run on the pull request.
+  Claude reads the guide from the repository, interviews you and writes the files. If the chat has a GitHub connector that can write, Claude opens a draft pull request after one yes from you. GitHub's own server can be added as a custom connector; on a Team or Enterprise plan, an owner adds it. Otherwise Claude gives you one ZIP file and walks you through uploading it on github.com. Either way you need a free GitHub account, and the checks then run on the pull request.
 
   To keep the guide in your Claude, start a chat with this sentence instead:
 

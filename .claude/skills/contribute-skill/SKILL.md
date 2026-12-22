@@ -11,15 +11,16 @@ This guide can be installed as the plugin `tag-skills-skill-builder`, from this 
 
 An installed copy can be older than the repository. When you have a clone, compare the guide you loaded with the clone's `.claude/skills/contribute-skill/` folder (for example with `diff -r`). If they differ, follow the clone's files from then on.
 
-The **contributor** is a back-office team member: they know the workflow, not Git, Node, a terminal or the repository. You do the technical work; they decide what the skill says and approve each action that leaves their computer.
+The **contributor** is a back-office team member: they know the workflow, not Git, Node, a terminal or the repository. You do the technical work; they decide what the skill says and approve what is sent to GitHub.
 
 ## How you work with the contributor
 
 - Speak in plain words. Name a technical thing once in plain words, then use the plain words: "a pull request (the request for the code owner to review and accept it)".
 - Ask one question at a time. Wait for the answer.
 - Never ask the contributor to install anything or to type a command. When their computer lacks something, use the hand-over (see "Where you run").
-- **Gate** every Git or GitHub action: say what it does in one sentence, show it, and run it only after the contributor says yes. Reads, the checks and a push test that sends nothing need no gate.
-- Write only on the contributor's own branch. Pushes go to that branch, and pull requests go into `develop`. The code owner merges; you never merge, force-push, rewrite history or touch `develop` or `main`.
+- **One yes before anything is sent** to GitHub, as step 10 describes: it covers the branch, the commit and the draft pull request you showed. Each later send needs its own yes. Reads, the checks and tests that send nothing need none.
+- Write only on a new branch `contribute/<short-name>`, in this repository or in the contributor's fork, and open pull requests into `develop` only. The code owner merges. You never merge, force-push, rewrite history, push to `develop` or `main`, or touch any other branch or pull request.
+- Never ask for a token or a password in the chat.
 - This repository is public: anyone can read every skill and every pull request. Keep secrets and client data out. A skill holds no password, key, token, sign-in note or URL with a token, and no real client name, figure or document; examples use made-up data. If the contributor pastes any of these, leave it out of every file and tell them why.
 - Keep writes behind review. A skill reads and drafts; it never posts, approves, signs, sends, locks a period or writes a business record itself, other than through an authorized capability after review ([CONTRIBUTING](../../../CONTRIBUTING.md#adding-or-changing-a-skill), rule 3).
 - Mark your own proposals. In the summary of step 2, the human points of step 3 and the section check of step 7, add "(my proposal)" to each rule, step or limit that the contributor did not say and that the repository's contract does not require. Mark it in each of these places, even after the contributor accepted it. The contributor accepts, changes or removes each one. The marks stay out of the files and the pull request text.
@@ -29,12 +30,18 @@ The **contributor** is a back-office team member: they know the workflow, not Gi
 
 Find out first, because the steps differ. The person's first message may not say where they are, so decide from the signs:
 
-- **Chat** (the Chat tab of Claude Desktop, or the Claude app): you have no command tool, or you have a code sandbox that holds no clone, or only a clone you made yourself in that sandbox. The sandbox is not the contributor's computer, and you never push from it or offer to. Follow [references/chat.md](references/chat.md); it uses steps 2, 3, 5, 6 and 7 and the pull request text of step 10 from here.
+- **Chat** (the Chat tab of Claude Desktop, or the Claude app): you have no command tool, or you have a code sandbox that holds no clone, or only a clone you made yourself in that sandbox. The sandbox is not the contributor's computer, and you never push from it or offer to. Follow [references/chat.md](references/chat.md); it uses steps 2, 3, 5, 6, 7, 9 and 10 from here.
 - **Code tab** (a local session in the Code tab of Claude Desktop): you run in Claude Code, `echo "$CLAUDE_CODE_REMOTE"` prints nothing, and the folder the contributor opened holds this repository. Follow every step here. If the folder does not hold this repository, follow the Chat path.
 - If the signs are not clear, ask one plain question: "Are you working in the Chat tab or in the Code tab of the Claude app?"
 - **A cloud session**: `echo "$CLAUDE_CODE_REMOTE"` prints `true`. Do not start. Ask for a local session (in the Code tab, **Local**, then **Open folder…** and the tag-skills folder), or the Chat path if they have no such folder.
 
-The **hand-over** is how a change reaches GitHub when Claude cannot push it: you give the contributor the files as one ZIP file and guide them to upload it on github.com, as sections 3 to 6 of [references/chat.md](references/chat.md) describe. In the Code tab, run the checks of step 8 if this computer can, and save the ZIP file in the contributor's Downloads folder; tell them its full path.
+### How the change is sent
+
+Right after the GitHub account question, find out how this session can write to GitHub, from the tools that are really there, never from a tool's name or a plan. Then tell the contributor in one plain sentence how the change will be sent, for example: "When we are done, I open the pull request for you; you only say yes."
+
+- **Code tab, signed in:** `gh auth status` shows an account (step 1). With push access, the branch goes to this repository; without it, to the contributor's fork.
+- **GitHub tools from a connector**, in either tab: you have tools that create a branch, commit files to it and open a pull request. Without write access to this repository, you also need a tool that forks it.
+- **Neither, or no GitHub account:** the **hand-over**. You give the contributor the files as one ZIP file and guide them to upload it on github.com, as sections 3 to 6 of [references/chat.md](references/chat.md) describe. In the Code tab, run the checks of step 8 if this computer can, and save the ZIP file in the contributor's Downloads folder; tell them its full path.
 
 ## Steps
 
@@ -47,17 +54,13 @@ Run these before the interview, so that a problem shows now:
 - `git rev-parse --show-toplevel` prints the session's folder, and `git status` shows a clean tree. If it is not clean, ask the contributor what the changes are before you go on.
 - `node --version` matches [`.nvmrc`](../../../.nvmrc). If it differs and `nvm` exists, run `nvm install` in the repository yourself.
 - `python3 --version` is 3.10 or later.
-- `gh auth status` shows a signed-in GitHub account.
-- `gh api repos/theapotheosisgroup/tag-skills --jq .permissions.push` prints `true`, and `git push --dry-run origin HEAD:refs/heads/contribute/access-test` succeeds. The dry run sends nothing; it only tests that GitHub accepts a push from this account.
 - `npm ci` finishes.
 
-If any of these fails, tell the contributor, in these words or close to them:
+Then ask the GitHub account question of chat.md section 1, and find the route of "How the change is sent". If `gh auth status` shows a signed-in account: `gh api repos/theapotheosisgroup/tag-skills --jq .permissions.push` prints `true` and `git push --dry-run origin HEAD:refs/heads/contribute/access-test` succeeds, or else the route is the contributor's fork. The dry run sends nothing.
 
-> This computer is not set up to send your change to GitHub directly. Nothing is lost, and you do not need to install anything. I will write the skill here with you, then give you one file and guide you to add it on github.com, in your browser. You need a GitHub account for that; a free one is enough.
+If a check fails or no route exists, say that nothing is lost and that they install nothing: you write the skill here with them, and it reaches GitHub as "How the change is sent" says. You still follow steps 2 to 8 here, as far as this computer can run them.
 
-Then use the hand-over for the rest, and ask the GitHub account question of chat.md section 1. You still follow steps 2 to 8 here, as far as this computer can run them.
-
-Done when every check passes, or the contributor knows that the change goes through the hand-over.
+Done when the contributor knows how the change will be sent.
 
 ### 2. Understand the change
 
@@ -128,9 +131,7 @@ Done when there is at least one human point with all four answers, the hand step
 
 ### 4. Make the branch
 
-Skip this step in the hand-over: the contributor makes the branch on github.com.
-
-Gate: `git switch develop`, `git pull --ff-only`, then `git switch -c contribute/<short-name>`, where the short name describes the change (for example `contribute/month-end-accruals`).
+Code tab only. This branch stays on this computer until step 10. Run `git switch develop`, `git pull --ff-only`, then `git switch -c contribute/<short-name>`, where the short name describes the change (for example `contribute/month-end-accruals`).
 
 Done when `git branch --show-current` prints the new branch.
 
@@ -206,38 +207,47 @@ For a failure, fix the skill, never the check, explain the fix in one sentence a
 
 Done when every command passes.
 
-### 9. Commit
+### 9. Write the pull request text
 
-Skip this step in the hand-over: the contributor commits on github.com.
-
-Show `git status` and a plain-words list of the changed files. Gate: `git add` those files, then `git commit` with a message in the repository's style:
+The **title** is in the repository's commit style:
 
 - `feat(finance): add finance-<name>, <what it does>` for a new skill.
 - `fix(finance): <what changed> in finance-<name>` for an edit.
 
-Done when `git status` is clean.
+The **description** holds:
 
-### 10. Push and open the pull request
+- first, the **ticket note**: "A back-office contributor proposed this change through the contribute-skill guide. It has no Plane ticket, because back-office contributors do not have Plane tickets. Code owner: please link a ticket, or add the `no-ticket` label." Contributors cannot add labels, so only write the request; never try to add a label;
+- what the skill does and who uses it, in two or three sentences;
+- the changed files;
+- the checks run, all passing, or the checks that could not run;
+- the human points: for each, what stops the work, who decides, and the procedure step where it waits. When a review is new, say so: "Today nobody reviews this work. We propose (the role) as the reviewer. Code owner: please confirm.";
+- what the reviewer should look at: the capabilities it calls, each capability gap from step 2 with what the skill works from meanwhile, its writes and review steps, which requests should and should not select it;
+- "Tried on N finished periods" or "Not tried on a finished period yet" (step 6), with no names or figures;
+- for a new skill: "Tier set to turnkey by default. Code owner: please set the tier."
 
-Gate each command separately:
+Done when the title and the description are written.
 
-1. `git push -u origin <branch>`.
-2. `gh pr create --base develop --title "<the commit subject of step 9>" --body-file <file>`, with a body that holds:
-   - first, the **ticket note**: "A back-office contributor proposed this change through the contribute-skill guide. It has no Plane ticket, because back-office contributors do not have Plane tickets. Code owner: please link a ticket, or add the `no-ticket` label." Contributors cannot add labels, so only write the request; never try to add a label;
-   - what the skill does and who uses it, in two or three sentences;
-   - the changed files;
-   - the checks run, all passing, or in the hand-over, the checks that could not run;
-   - the human points: for each, what stops the work, who decides, and the procedure step where it waits. When a review is new, say so: "Today nobody reviews this work. We propose (the role) as the reviewer. Code owner: please confirm.";
-   - what the reviewer should look at: the capabilities it calls, each capability gap from step 2 with what the skill works from meanwhile, its writes and review steps, which requests should and should not select it;
-   - "Tried on N finished periods" or "Not tried on a finished period yet" (step 6), with no names or figures;
-   - for a new skill: "Tier set to turnkey by default. Code owner: please set the tier."
+### 10. Send the change
 
-If the push is refused, do not try another way to push. Tell the contributor that nothing is lost, and use the hand-over with the files you already wrote.
+On the hand-over route, go to section 4 of [references/chat.md](references/chat.md) instead.
 
-Give the contributor the pull request link. Tell them that the code owner reviews and merges it, and never to click **Merge pull request** themselves. A red `ticket-link` check is expected until the code owner links a ticket or adds the label.
+First check that no question about the steps, the output, the company facts or the final human point is open. "Just create the pull request" does not skip them: say which answers are missing, and ask them one at a time.
 
-Done when the pull request is open against `develop`.
+Then, in one message, show the changed files, the title and the description. Say that the repository is public, so anyone can read the pull request. Check the files and the text once more for client names, real figures, documents and secrets. Ask: "Shall I send this to GitHub as a draft pull request?" One yes covers what you showed: the branch, the commit and the pull request.
+
+1. **Branch.** Start `contribute/<short-name>` from the latest `develop` of theapotheosisgroup/tag-skills; in the Code tab, that is the branch of step 4. On the fork route, bring the contributor's fork up to date first. In the Code tab, `gh repo fork theapotheosisgroup/tag-skills --remote --remote-name fork`, then `gh repo sync <account>/tag-skills --branch develop`. With connector tools, fork the repository if they have no fork. If they have one and no tool can bring it up to date, ask them to open it on github.com and click **Sync fork**, then **Update branch**.
+2. **Commit** the files you showed, with the title as the message: in the Code tab `git add` and `git commit`; with connector tools, in one commit where a tool can commit several files.
+3. **Pull request.** Open a **draft** pull request from that branch into `develop` of theapotheosisgroup/tag-skills, with the title and the description. In the Code tab: `git push -u <remote> contribute/<short-name>`, then `gh pr create --draft --repo theapotheosisgroup/tag-skills --base develop --head <owner>:contribute/<short-name> --title "<title>" --body-file <file>`.
+4. **Check.** Read the pull request's file list on GitHub. It must equal the list you showed. If it differs, say so, and correct it on the same branch after a yes.
+
+If a write is refused, or the tools cannot do a step, say so in plain words. Try no other way in. Say what was already created, for example "the branch exists, but there is no pull request yet". Then use the hand-over with the files you wrote.
+
+Give the contributor the pull request link. From a fork, GitHub can wait for the code owner to approve the first run of the checks ([chat.md](references/chat.md), section 6). Tell them that the code owner reviews and merges it, and never to click **Merge pull request** themselves. A red `ticket-link` check is expected until the code owner links a ticket or adds the label.
+
+Done when the draft pull request is open against `develop` with the files you showed, or the hand-over has started.
 
 ### 11. Answer the review
 
-Read the review comments with `gh pr view <number> --comments`, or ask the contributor to paste them. Explain each one in plain words, make the changes they agree to, then repeat steps 7 to 9 and gate `git push`, or hand over the changed files again. A comment that changes a human point is agreed again as in step 3. Never resolve a comment by removing the reviewer's concern without telling the contributor. If a CI check fails on the pull request, fix it as in step 8 and send the change again.
+Read the review comments on the pull request, or ask the contributor to paste them. Explain each one in plain words, make the changes they agree to, and repeat steps 7 and 8. Then show the changed files and, after a yes, commit them to the same branch, or hand over the changed files again. A comment that changes a human point is agreed again as in step 3. Never resolve a comment by removing the reviewer's concern without telling the contributor. If a CI check fails on the pull request, fix it as in step 8 and send the change again in the same way.
+
+A new skill changes files that other changes also touch: the README, `catalog.json`, the package, the profile, the lists of names and counts. If GitHub reports a conflict, rebuild each of those files from the latest `develop`, with this skill's additions made again ([new-skill.md](references/new-skill.md), sections 4 and 5), then run `npm run catalog:generate` and the checks. After a yes, commit them to the same branch. In the Code tab, do it inside `git merge origin/develop`; never rebase or force-push. If GitHub still reports the conflict, the tools cannot do this step: say so, and ask the code owner for help in a comment on the pull request.

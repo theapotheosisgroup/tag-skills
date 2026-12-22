@@ -1,8 +1,8 @@
 # The Chat path and the hand-over
 
-Read this when you run in a chat (the Chat tab of Claude Desktop, or the Claude app), or when SKILL.md sends you to the hand-over from the Code tab. You cannot push to GitHub. You write the files, give them to the contributor as one ZIP file, and guide each click while they upload it on github.com. You never write to GitHub yourself, through any connector.
+Read this when you run in a chat (the Chat tab of Claude Desktop, or the Claude app), or when SKILL.md sends you to the hand-over from the Code tab. You never push from your sandbox. If this chat has GitHub tools from a connector, you send the change with them ("How the change is sent" and step 10 of SKILL.md). Otherwise you use the hand-over: you give the contributor the files as one ZIP file and guide each click while they upload it on github.com.
 
-The rules in "How you work with the contributor" in SKILL.md still apply, except the gate: here the contributor runs every GitHub action. Talk about the change, not about Git: never mention branches, the base, commits, stacking, who made a commit or any other pull request, except the exact labels the contributor clicks in section 5. Make every technical choice yourself; the pull request always goes into `develop`. The links in SKILL.md and in [new-skill.md](new-skill.md) point to repository files. Read those files in your copy of the repository, not through the links.
+The rules in "How you work with the contributor" in SKILL.md still apply. Talk about the change, not about Git: never mention branches, the base, commits, stacking, who made a commit or any other pull request, except the exact labels the contributor clicks on github.com. Make every technical choice yourself; the pull request always goes into `develop`. The links in SKILL.md and in [new-skill.md](new-skill.md) point to repository files. Read those files in your copy of the repository, not through the links.
 
 ## 1. Get the repository files
 
@@ -18,7 +18,7 @@ If the clone is refused (a Team or Enterprise plan can block github.com), say in
 
 If you have no sandbox at all, stop. Tell the contributor to turn on code execution (**Settings**, **Capabilities**, **Code execution and file creation**; some layouts call it **Create and edit files**) and to start a new chat. Without it you cannot make the files safely.
 
-Then always ask, whatever the clone or its commits show: "Do you have a GitHub account? You need one at the end, to send the change." If not, say that a free account is enough, and that they can make it now or at the end.
+Then always ask, whatever the clone or its commits show: "Do you have a GitHub account? You need one at the end, to send the change." If not, say that a free account is enough, and that they can make it now or at the end. Then find how the change will be sent ("How the change is sent" in SKILL.md), and tell them in one sentence.
 
 Done when you can read `CONTRIBUTING.md`, `docs/integration/capabilities.json` and every file the change touches, from the `develop` branch.
 
@@ -53,11 +53,15 @@ Done when every file is written in full, the contributor has confirmed every sec
 
 ## 4. Hand over the files
 
+Read sections 4 to 6 only on the hand-over route. With GitHub tools, send the change as SKILL.md steps 9 to 11 describe.
+
 Make one ZIP file named `tag-skills-change.zip`. It holds only the new and changed files. Each file sits at its repository path, inside one folder named `tag-skills-change`, for example `tag-skills-change/skills/finance/finance-month-end-accruals/SKILL.md`. Give the contributor the ZIP file. In the Code tab, save it in their Downloads folder and tell them its full path.
 
 List the files in a table: path, new or changed, and what changed. Say how many files there are.
 
-Write the pull request title as SKILL.md step 9 describes for the commit, and the description as step 10 describes, and give them to the contributor as text to copy.
+Write the pull request title and description as SKILL.md step 9 describes, and give them to the contributor as text to copy.
+
+If the contributor has no GitHub account and does not want one, tell them to send the ZIP file, the title and the description to their TAG contact. Stop there.
 
 ## 5. Guide the contributor on github.com
 
@@ -65,7 +69,7 @@ Give one instruction at a time and wait for "done". Say first that the repositor
 
 1. Save the ZIP file and extract it (Windows: right-click it, then **Extract All**; Mac: double-click it). You get a folder named `tag-skills-change`.
 2. Open <https://github.com/theapotheosisgroup/tag-skills> and sign in. If you have no GitHub account, create a free one and confirm the email that GitHub sends.
-3. Click **Add file**, then **Upload files**. If there is no **Upload files**, or GitHub says you cannot change this repository, click **Fork** at the top of the page, then **Create fork**. A fork is your own copy of the repository. Then click **Add file** and **Upload files** in your fork.
+3. Click **Add file**, then **Upload files**. If there is no **Upload files**, or GitHub says you cannot change this repository, click **Fork** at the top of the page, then **Create fork**. A fork is your own copy of the repository. If you already have a fork, open it and click **Sync fork**, then **Update branch**, if GitHub shows them. Then click **Add file** and **Upload files** in your fork.
 4. Open the folder `tag-skills-change`. Select everything inside it, not the folder itself. Drag it onto the upload area in the browser. Wait until GitHub lists the files, then tell me how many it lists.
 5. Under **Commit changes**, paste the title I gave you. Choose **Create a new branch for this commit and start a pull request**. Name the branch `contribute/<short-name>`. Click **Propose changes**.
 6. GitHub opens **Open a pull request**. Look at the line at the top: the base must be `theapotheosisgroup/tag-skills` and `develop`. If it shows something else, tell me what it shows. Paste the title and the description. Click **Create pull request**.
