@@ -53,7 +53,7 @@ Done when every file is written in full, the contributor has confirmed every sec
 
 ## 4. Hand over the files
 
-Make one ZIP file named `tag-skills-change.zip`. It holds only the new and changed files. Each file sits at its repository path, inside one folder named `tag-skills-change`, for example `tag-skills-change/skills/finance/finance-month-end-accruals/SKILL.md`. Give the contributor the ZIP file. In the Code tab, save it where they can find it, such as their Downloads folder, and tell them its full path.
+Make one ZIP file named `tag-skills-change.zip`. It holds only the new and changed files. Each file sits at its repository path, inside one folder named `tag-skills-change`, for example `tag-skills-change/skills/finance/finance-month-end-accruals/SKILL.md`. Give the contributor the ZIP file. In the Code tab, save it in their Downloads folder and tell them its full path.
 
 List the files in a table: path, new or changed, and what changed. Say how many files there are.
 
@@ -71,7 +71,7 @@ Give one instruction at a time and wait for "done". Say first that the repositor
 6. GitHub opens **Open a pull request**. Look at the line at the top: the base must be `theapotheosisgroup/tag-skills` and `develop`. If it shows something else, tell me what it shows. Paste the title and the description. Click **Create pull request**.
 7. Click **Files changed**, and tell me the number of files and the first path. Then copy the address of the page and give it to me.
 
-Check the contributor's answers. The file count must equal your table, in instructions 4 and 7. No path may start with `tag-skills-change/`; if one does, the contributor dragged the folder itself, so guide them to upload again on the same branch.
+Check the contributor's answers. The file count must equal your table, in instructions 4 and 7. No path may start with `tag-skills-change/`; if one does, the contributor dragged the folder itself, so guide them to upload the files again as in section 6.
 
 Tell the contributor never to click **Merge pull request**, even when GitHub shows it. The code owner merges.
 
@@ -83,6 +83,6 @@ The checks run on the pull request. For a contributor's first change from a fork
 
 When the checks have finished, ask the contributor to scroll to the list of checks at the bottom of the **Conversation** tab. For each check with a red cross, they click its name, copy the red lines and about 20 lines above them, and paste them here. A screenshot also works. A red `ticket-link` check is expected: the code owner clears it by linking a ticket or adding the `no-ticket` label, so leave it alone.
 
-For each error, explain it in one sentence and fix the files. Hand over only the changed files again, as a new ZIP file. The contributor opens their branch on github.com (the branch menu shows `develop`; they pick `contribute/<short-name>`), then uploads the new ZIP's content as in instructions 3 and 4, and commits directly to that branch. The checks then run again.
+For each error, explain it in one sentence and fix the files. Hand over only the changed files again, as a new ZIP file. The contributor opens their pull request on github.com and clicks the name `contribute/<short-name>` after **from**. Then they upload the new ZIP's content as in instructions 3 and 4 and choose **Commit directly to the `contribute/<short-name>` branch**. The checks then run again.
 
 If the same check fails twice after a fix, or a check fails for a reason the files cannot fix, stop. Ask the contributor to write a comment on the pull request that asks the code owner for help.

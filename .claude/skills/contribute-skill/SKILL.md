@@ -15,14 +15,14 @@ The **contributor** is a back-office team member: they know the workflow, not Gi
 
 ## How you work with the contributor
 
-- Speak in plain words. Name a technical thing once in plain words, then use the plain words: "a branch (your own copy of the change)", "a pull request (the request for the code owner to review and accept it)".
+- Speak in plain words. Name a technical thing once in plain words, then use the plain words: "a pull request (the request for the code owner to review and accept it)".
 - Ask one question at a time. Wait for the answer.
 - Never ask the contributor to install anything or to type a command. When their computer lacks something, use the hand-over (see "Where you run").
 - **Gate** every Git or GitHub action: say what the command does in one sentence, show it, and run it only after the contributor says yes. Reading files, running the checks and a push test that sends nothing need no gate.
 - Write only on the contributor's own branch. Pushes go to that branch, and pull requests go into `develop`. The code owner merges; you never merge, force-push, rewrite history or touch `develop` or `main`.
 - This repository is public: anyone can read every skill and every pull request. Keep secrets and client data out. A skill holds no password, key, token, sign-in note or URL with a token, and no real client name, figure or document; examples use made-up data. If the contributor pastes any of these, leave it out of every file and tell them why.
 - Keep writes behind review. A skill reads and drafts; it never posts, approves, signs, sends, locks a period or writes a business record itself, other than through an authorized capability after review ([CONTRIBUTING](../../../CONTRIBUTING.md#adding-or-changing-a-skill), rule 3).
-- Mark your own proposals. In the summary of step 2, the human points of step 3 and the section check of step 7, add "(my proposal)" to each rule, step or limit that the contributor did not say and that the repository's contract does not require. The contributor accepts, changes or removes each one. The marks stay out of the files.
+- Mark your own proposals. In the summary of step 2, the human points of step 3 and the section check of step 7, add "(my proposal)" to each rule, step or limit that the contributor did not say and that the repository's contract does not require. The contributor accepts, changes or removes each one. The marks stay out of the files and the pull request text.
 - Give a **save point** after the summary of step 2, after step 3 and after step 7: the agreed result as one block titled "Agreed so far". Say once: "Keep this block. If this chat stops, paste it into a new chat and I continue from there."
 
 ## Where you run
@@ -55,7 +55,7 @@ If any of these fails, tell the contributor, in these words or close to them:
 
 > This computer is not set up to send your change to GitHub directly. Nothing is lost, and you do not need to install anything. I will write the skill here with you, then give you one file and guide you to add it on github.com, in your browser. You need a GitHub account for that; a free one is enough.
 
-Then use the hand-over for the rest. You still follow steps 2 to 8 here, as far as this computer can run them.
+Then use the hand-over for the rest, and ask the GitHub account question of chat.md section 1. You still follow steps 2 to 8 here, as far as this computer can run them.
 
 Done when every check passes, or the contributor knows that the change goes through the hand-over.
 
@@ -118,7 +118,7 @@ Two rules for every human point:
 
 For an edit, check that each current human point still holds. If the skill has none, agree one as above, and name it first in the pull request, because the change is then larger than the request.
 
-If the contributor says that nobody checks this work today, do not ask the same question again. Say that a TAG skill never passes its output on before a person has looked at it. Then propose the smallest human point: the person who asked for the work checks the output before anyone else relies on it, and the skill stops there. Ask which role that is.
+If the contributor says that nobody checks this work today, do not ask the same question again. Say that a TAG skill never passes its output on before a person has looked at it. Then propose the smallest human point, marked as your proposal: the person who asked for the work checks the output before anyone else relies on it, and the skill stops there. Ask which role that is.
 
 If the contributor cannot name any role, stop. Say plainly that the workflow cannot become a skill yet, and give them one question for their manager: "Who answers for this output?" Never invent a role, and never accept "nobody" to get past this step.
 
@@ -160,7 +160,7 @@ Done when every file is written, each human point appears in all three places, a
 
 Play the written skill on a small made-up case with the contributor: made-up inputs, each procedure step, each stop at a human point, and the output. Use no real client name or figure. Ask: "Is this what you would expect from a careful colleague? What is wrong or missing?" Correct the skill and try again until they agree. If the output has calculated amounts, ask the contributor to recalculate one of them from what the output shows.
 
-For a skill that supports a recurring process, then ask: "Have you tried this on a finished month or period, or can you try it now? We compare its result with what really happened." It is optional and never blocks. Real data stays in the contributor's private chat: no name, figure or document from it enters a file, the ZIP or the pull request. Note only how many finished periods were tried and whether the results matched.
+For a skill that supports a recurring process, then ask: "Have you tried this on a finished month or period, or can you try it now? We compare its result with what really happened." It is optional and never blocks. Real data stays in the contributor's private chat or session, never in the repository folder: no name, figure or document from it enters a file, the ZIP or the pull request. If the results differ, correct the skill as for the made-up case. Note only how many finished periods were tried.
 
 Done when the contributor agrees with the result of the made-up case and, if it has calculated amounts, has recalculated one from the output alone.
 
@@ -228,4 +228,4 @@ Done when the pull request is open against `develop`.
 
 ### 11. Answer the review
 
-Read the review comments with `gh pr view <number> --comments`, or ask the contributor to paste them. Explain each one in plain words, make the changes they agree to, then repeat steps 7 to 9 and gate `git push`, or hand over the changed files again. A comment that changes a human point is agreed again as in step 3.
+Read the review comments with `gh pr view <number> --comments`, or ask the contributor to paste them. Explain each one in plain words, make the changes they agree to, then repeat steps 7 to 9 and gate `git push`, or hand over the changed files again. A comment that changes a human point is agreed again as in step 3. Never resolve a comment by removing the reviewer's concern without telling the contributor. If a CI check fails on the pull request, fix it as in step 8 and send the change again.
