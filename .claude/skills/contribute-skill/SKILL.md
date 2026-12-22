@@ -40,7 +40,7 @@ Find out first, because the steps differ. The person's first message may not say
 Right after the GitHub account question, find out how this session can write to GitHub, from the tools that are really there, never from a tool's name or a plan. Then tell the contributor in one plain sentence how the change will be sent, for example: "When we are done, I open the pull request for you; you only say yes."
 
 - **Code tab, signed in:** `gh auth status` shows an account (step 1). With push access, the branch goes to this repository; without it, to the contributor's fork.
-- **GitHub tools from a connector**, in either tab: you have tools that create a branch, commit files to it and open a pull request. Without write access to this repository, you also need a tool that forks it.
+- **GitHub tools from a connector**, in either tab: you have tools that fork a repository, create a branch, commit files and open a pull request. Use the contributor's fork, unless a read tool shows before any write that they can write to this repository.
 - **Neither, or no GitHub account:** the **hand-over**. You give the contributor the files as one ZIP file and guide them to upload it on github.com, as sections 3 to 6 of [references/chat.md](references/chat.md) describe. In the Code tab, run the checks of step 8 if this computer can, and save the ZIP file in the contributor's Downloads folder; tell them its full path.
 
 ## Steps
@@ -225,6 +225,8 @@ The **description** holds:
 - "Tried on N finished periods" or "Not tried on a finished period yet" (step 6), with no names or figures;
 - for a new skill: "Tier set to turnkey by default. Code owner: please set the tier."
 
+Nothing else: no branch or commit name, and no line about the tool that wrote it.
+
 Done when the title and the description are written.
 
 ### 10. Send the change
@@ -236,9 +238,9 @@ First check that no question about the steps, the output, the company facts or t
 Then, in one message, show the changed files, the title and the description. Say that the repository is public, so anyone can read the pull request. Check the files and the text once more for client names, real figures, documents and secrets. Ask: "Shall I send this to GitHub as a draft pull request?" One yes covers what you showed: the branch, the commit and the pull request.
 
 1. **Branch.** Start `contribute/<short-name>` from the latest `develop` of theapotheosisgroup/tag-skills; in the Code tab, that is the branch of step 4. On the fork route, bring the contributor's fork up to date first. In the Code tab, `gh repo fork theapotheosisgroup/tag-skills --remote --remote-name fork`, then `gh repo sync <account>/tag-skills --branch develop`. With connector tools, fork the repository if they have no fork. If they have one and no tool can bring it up to date, ask them to open it on github.com and click **Sync fork**, then **Update branch**.
-2. **Commit** the files you showed, with the title as the message: in the Code tab `git add` and `git commit`; with connector tools, in one commit where a tool can commit several files.
+2. **Commit** the files you showed, with the title as the message: in the Code tab `git add` and `git commit`; with connector tools, in one commit with a tool that commits several files, or in as few commits as its limits allow, each with the title.
 3. **Pull request.** Open a **draft** pull request from that branch into `develop` of theapotheosisgroup/tag-skills, with the title and the description. In the Code tab: `git push -u <remote> contribute/<short-name>`, then `gh pr create --draft --repo theapotheosisgroup/tag-skills --base develop --head <owner>:contribute/<short-name> --title "<title>" --body-file <file>`.
-4. **Check.** Read the pull request's file list on GitHub. It must equal the list you showed. If it differs, say so, and correct it on the same branch after a yes.
+4. **Check.** Read the pull request's file list on GitHub. It must equal the list you showed. If it differs, say so, and correct it on the same branch after a yes. If a file's mode changed, for example a script lost its executable mode, name it in a comment for the code owner.
 
 If a write is refused, or the tools cannot do a step, say so in plain words. Try no other way in. Say what was already created, for example "the branch exists, but there is no pull request yet". Then use the hand-over with the files you wrote.
 
