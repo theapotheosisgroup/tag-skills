@@ -23,7 +23,7 @@ Finance, people and governance team members can contribute a skill without knowi
   Install the skill builder from https://github.com/theapotheosisgroup/tag-skills
   ```
 
-  Claude makes a plugin file from the repository and shows it in the chat. Click **Save plugin** on the file card. If the card has no such button, Claude tells you where to upload the file. Then start a new chat with the first sentence. The saved guide does not update itself, but each time it runs it reads the current guide from the repository and follows that.
+  Claude makes a plugin file from the repository, by the steps in [Skill builder](README.md#skill-builder), and shows it in the chat. Click **Save plugin** on the file card. If the card has no such button, Claude tells you where to upload the file. Then start a new chat with the first sentence. The saved guide does not update itself, but each time it runs it reads the current guide from the repository and follows that.
 
   If Claude says that the chat cannot reach GitHub (a Team or Enterprise plan can block it), add the guide from this repository's link instead. An owner may first have to allow plugins that members add.
 
