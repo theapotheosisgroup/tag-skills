@@ -73,17 +73,17 @@ Then interview, one question at a time, until you can fill in every part of a sk
 3. What does it need to start, and where does each input come from (a report, a ledger, a document, the person)?
 4. Which systems does this work need? For example Xero, QuickBooks, Slack, Teams, Outlook, a shared drive or payroll. Name only the ones it really needs, and say for each one if the skill only reads it or also has to change something in it.
 5. What are the steps, in order, and how do you know each step is done?
-6. What does it produce, and who checks it before anyone relies on it? If it produces amounts, also ask how each amount is calculated and what the reviewer needs to see to check it. Skip this for a skill with no amounts.
+6. What does it produce, and who checks it before anyone relies on it? If it produces amounts, also ask how each amount is calculated and what the reviewer needs to see to check it. Skip the amount part for a skill with no amounts.
 7. What can go wrong: missing data, numbers that do not agree, a tool that is not there? What should happen then?
 8. What must it never do?
 
-Right after the answer to question 4, look up each system in [docs/integration/capabilities.json](../../../docs/integration/capabilities.json) by what the skill must read or change there, never by the system's name. Tell the contributor, for each one, in plain words:
+Right after the answer to question 4, look up each system in [docs/integration/capabilities.json](../../../docs/integration/capabilities.json) by what the skill must read or change there, never by the system's name. A capability covers a system only if its `kind` matches: a read capability does not cover a change. Tell the contributor, for each one, in plain words:
 
-- **Works today**: a capability with status `mapped` covers it. Name what it does in plain words.
+- **Works today**: a capability with status `mapped` covers it, because a TAG tool provides it. Name what it does in plain words. Nobody has run it live from this library yet, so say that the first real run confirms it.
 - **Not connected yet**: the capability has status `proposed`. Until it is connected, the skill works from a report or file the person gives it.
 - **Not in the list**: no capability covers it, and the skill cannot name one that is not there. The code owner must decide. Until then, the skill works from a report or file the person gives it, and the pull request names the gap.
 
-Never promise a connection because a system has a familiar name. The skill text names capabilities, never vendor or product names, as the contract requires. A change in a system is a write: it waits for a person's approval (step 3), and the skill still never posts, sends or approves itself.
+Never promise a connection because a system has a familiar name. The skill text names capabilities, never vendor or product names, as the [capability contract](../../../docs/integration/capability-contract.md) intends. A change in a system is a write: it waits for a person's approval (step 3), and the skill still never posts, sends or approves itself.
 
 When the contributor answers "I don't know":
 
@@ -95,7 +95,7 @@ At the end of the interview, list the open questions. If one concerns the steps,
 
 If the workflow copies someone else's published skill, stop: forks need licence checks and hashes ([Forking an upstream skill](../../../CONTRIBUTING.md#forking-an-upstream-skill)), so ask the contributor to bring in the code owner. If it needs a calculation script, say that scripts need tests with hand-derived fixtures and the code owner's help, and ask whether to go on without the script.
 
-Then read your summary back to the contributor: the job, the inputs with sources, the systems with what works today, the steps with completion conditions, the outputs, the review and the failure handling. Correct it until they agree. Write no file before they agree.
+Then read your summary back to the contributor: the job, the inputs with sources, the systems with the status of each one, the steps with completion conditions, the outputs, the review and the failure handling. Correct it until they agree. Write no file before they agree.
 
 Done when the contributor agrees with your summary and no open question concerns the steps, the output or a human point.
 
@@ -167,7 +167,7 @@ Go through the skill with the contributor one part at a time. Show each part's t
 
 1. The frontmatter `description`: what the skill does, when to use it, and when not to.
 2. The context table: every input and where it comes from.
-3. What the skill must reach: the systems agreed in step 2, now as capability names. Ask whether anything changed since then.
+3. What the skill must reach: the systems agreed in step 2, now as capability names. Ask whether anything changed since then. Look up a new system as in step 2.
 4. The procedure: every step with its completion condition, and the steps that wait for a person.
 5. The output: what the skill produces and the evidence behind each item, including how each calculated amount is shown.
 6. When something is missing or wrong: every stop condition, who decides, and what happens meanwhile.
@@ -215,7 +215,7 @@ Gate each command separately:
    - the changed files;
    - the checks run, all passing, or in the hand-over, the checks that could not run;
    - the human points: for each, what stops the work, who decides, and the procedure step where it waits. When a review is new, say so: "Today nobody reviews this work. We propose (the role) as the reviewer. Code owner: please confirm.";
-   - what the reviewer should look at: the capabilities it calls, its writes and review steps, which requests should and should not select it;
+   - what the reviewer should look at: the capabilities it calls, each capability gap from step 2 with what the skill works from meanwhile, its writes and review steps, which requests should and should not select it;
    - for a new skill: "Tier set to turnkey by default. Code owner: please set the tier."
 
 If the push is refused, do not try another way to push. Tell the contributor that nothing is lost, and use the hand-over with the files you already wrote.
