@@ -2,7 +2,7 @@
 
 Read this when you run in a chat (the Chat tab of Claude Desktop, or the Claude app), or when SKILL.md sends you to the hand-over from the Code tab. You cannot push to GitHub. You write the files, give them to the contributor as one ZIP file, and guide each click while they upload it on github.com. You never write to GitHub yourself, through any connector.
 
-The rules in "How you work with the contributor" in SKILL.md still apply, except the gate: here the contributor runs every GitHub action. Talk about the change, not about Git: never mention branches, the base, commits, stacking or who made a commit, except the exact labels the contributor clicks in section 5. Make every technical choice yourself; the pull request always goes into `develop`. The links in SKILL.md and in [new-skill.md](new-skill.md) point to repository files. Read those files in your copy of the repository, not through the links.
+The rules in "How you work with the contributor" in SKILL.md still apply, except the gate: here the contributor runs every GitHub action. Talk about the change, not about Git: never mention branches, the base, commits, stacking, who made a commit or any other pull request, except the exact labels the contributor clicks in section 5. Make every technical choice yourself; the pull request always goes into `develop`. The links in SKILL.md and in [new-skill.md](new-skill.md) point to repository files. Read those files in your copy of the repository, not through the links.
 
 ## 1. Get the repository files
 
