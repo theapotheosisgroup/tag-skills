@@ -27,9 +27,9 @@ Body sections, in this order:
 
 1. `# <Title> (TAG)` and one paragraph on what the skill is for and its main rule.
 2. `## Context you need, and where it comes from`: a table of inputs and their sources.
-3. `## Capability bindings`: a table of capability, status and use. Every capability exists in [docs/integration/capabilities.json](../../../../docs/integration/capabilities.json) and is written in backticks. Copy its status (`mapped` or `proposed`) from that file. If the workflow needs a capability that is not there, stop and ask the code owner; never invent one.
+3. `## Capability bindings`: a table of capability, status and use. Every capability exists in [docs/integration/capabilities.json](../../../../docs/integration/capabilities.json) and is written in backticks. Copy its status (`mapped` or `proposed`) from that file. If the workflow needs a capability that is not there, never invent one: the skill works from a file the person gives it, and the pull request asks the code owner to decide (SKILL.md step 2).
 4. `## Procedure`: numbered steps, each ending with its completion condition. Each human point from step 3 of SKILL.md is a step that stops and names the role, what the role receives and what the skill does meanwhile; each step a person does by hand waits for that person.
-5. `## Output`: what it produces, with the evidence each item points to.
+5. `## Output`: what it produces, with the evidence each item points to. For amounts, follow SKILL.md step 5: each calculated amount shows its formula in words, its inputs with their sources, its result and any marked estimate.
 6. `## When something is missing or wrong`: missing inputs, differences that do not resolve, unavailable tools, refused operations, and when review is required. Each human point has an entry here that says who decides and what happens meanwhile. Thresholds are read from the organization's policy, never written as numbers.
 7. `## References`, only if the skill has `references/` files. Links stay inside the skill's folder.
 
