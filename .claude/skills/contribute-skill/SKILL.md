@@ -18,7 +18,7 @@ The **contributor** is a back-office team member: they know the workflow, not Gi
 - Speak in plain words. Name a technical thing once in plain words, then use the plain words: "a pull request (the request for the code owner to review and accept it)".
 - Ask one question at a time. Wait for the answer.
 - Never ask the contributor to install anything or to type a command. When their computer lacks something, use the hand-over (see "Where you run").
-- **Gate** every Git or GitHub action: say what the command does in one sentence, show it, and run it only after the contributor says yes. Reading files, running the checks and a push test that sends nothing need no gate.
+- **Gate** every Git or GitHub action: say what it does in one sentence, show it, and run it only after the contributor says yes. Reads, the checks and a push test that sends nothing need no gate.
 - Write only on the contributor's own branch. Pushes go to that branch, and pull requests go into `develop`. The code owner merges; you never merge, force-push, rewrite history or touch `develop` or `main`.
 - This repository is public: anyone can read every skill and every pull request. Keep secrets and client data out. A skill holds no password, key, token, sign-in note or URL with a token, and no real client name, figure or document; examples use made-up data. If the contributor pastes any of these, leave it out of every file and tell them why.
 - Keep writes behind review. A skill reads and drafts; it never posts, approves, signs, sends, locks a period or writes a business record itself, other than through an authorized capability after review ([CONTRIBUTING](../../../CONTRIBUTING.md#adding-or-changing-a-skill), rule 3).
@@ -32,7 +32,7 @@ Find out first, because the steps differ. The person's first message may not say
 - **Chat** (the Chat tab of Claude Desktop, or the Claude app): you have no command tool, or you have a code sandbox that holds no clone, or only a clone you made yourself in that sandbox. The sandbox is not the contributor's computer, and you never push from it or offer to. Follow [references/chat.md](references/chat.md); it uses steps 2, 3, 5, 6 and 7 and the pull request text of step 10 from here.
 - **Code tab** (a local session in the Code tab of Claude Desktop): you run in Claude Code, `echo "$CLAUDE_CODE_REMOTE"` prints nothing, and the folder the contributor opened holds this repository. Follow every step here. If the folder does not hold this repository, follow the Chat path.
 - If the signs are not clear, ask one plain question: "Are you working in the Chat tab or in the Code tab of the Claude app?"
-- **A cloud session**: `echo "$CLAUDE_CODE_REMOTE"` prints `true`. Do not start. Ask the contributor to start a local session instead: in the Code tab, choose **Local** in the environment selector, then **Open folder…** and the folder that holds tag-skills. If they have no such folder, they use the Chat path.
+- **A cloud session**: `echo "$CLAUDE_CODE_REMOTE"` prints `true`. Do not start. Ask for a local session (in the Code tab, **Local**, then **Open folder…** and the tag-skills folder), or the Chat path if they have no such folder.
 
 The **hand-over** is how a change reaches GitHub when Claude cannot push it: you give the contributor the files as one ZIP file and guide them to upload it on github.com, as sections 3 to 6 of [references/chat.md](references/chat.md) describe. In the Code tab, run the checks of step 8 if this computer can, and save the ZIP file in the contributor's Downloads folder; tell them its full path.
 
@@ -42,7 +42,7 @@ The **hand-over** is how a change reaches GitHub when Claude cannot push it: you
 
 Code tab only. In Chat, including after you cloned the repository yourself, skip this step and follow [references/chat.md](references/chat.md).
 
-Run these before the interview, so that a problem shows now and not after an hour of work:
+Run these before the interview, so that a problem shows now:
 
 - `git rev-parse --show-toplevel` prints the session's folder, and `git status` shows a clean tree. If it is not clean, ask the contributor what the changes are before you go on.
 - `node --version` matches [`.nvmrc`](../../../.nvmrc). If it differs and `nvm` exists, run `nvm install` in the repository yourself.
@@ -63,7 +63,7 @@ Done when every check passes, or the contributor knows that the change goes thro
 
 Ask one question at a time. Ask whether they want a new skill or a change to an existing one.
 
-For a new skill, first read the name and description of every skill in the [README catalog](../../../README.md#catalog). If one already does part of this job, tell the contributor in one sentence what it does, and ask whether they want to change that skill or to make a new one for a different job. For a new one, agree in one sentence where the new skill's job ends and the other skill's job starts.
+For a new skill, first read every skill's name and description in the [README catalog](../../../README.md#catalog). If one already does part of this job, say what it does in one sentence and ask whether to change it or make a new skill; for a new one, agree where each skill's job ends.
 
 For a change, read the skill's `SKILL.md` and `tag-skill.json`, and tell the contributor in plain words what it does today.
 
@@ -71,7 +71,7 @@ Then interview, one question at a time, until you can fill in every part of a sk
 
 1. What job does it do, and what would a person type to ask for it? Collect two or three real-sounding requests.
 2. Who uses it: TAG's operations team, a client's finance team, a client's legal team?
-3. What does it need to start, and where does each input come from (a report, a ledger, a document, the person, or another task or skill that runs before it)?
+3. What does it need to start, and where does each input come from (a report, a ledger, a document, the person, or another task or skill that runs before it)? Which facts about the company does it need, for example the fiscal year-end, the currency, materiality, review limits, the main accounts, KPI targets or which accounting system the company uses?
 4. Which integrations or connectors does it need? For example Xero, QuickBooks, Slack, Teams, Outlook, a shared drive or payroll. Name only the ones it really needs, and say for each one if the skill only reads it or also has to change something in it.
 5. What are the steps, in order, and how do you know each step is done?
 6. What does it produce, who or what uses it next, and who checks it before anyone relies on it? If it produces amounts, also ask how each amount is calculated and what the reviewer needs to see to check it. Skip the amount part for a skill with no amounts.
@@ -84,7 +84,9 @@ Right after the answer to question 4, look up each integration or connector in [
 - **Not connected yet**: the capability has status `proposed`. Until it is connected, the skill works from a report or file the person gives it.
 - **Not in the list**: no capability covers it, and the skill cannot name one that is not there. The code owner must decide. Until then, the skill works from a report or file the person gives it, and the pull request names the gap.
 
-Never promise a connection because an integration or connector has a familiar name. The skill text names capabilities, never vendor or product names, as the [capability contract](../../../docs/integration/capability-contract.md) intends. A change through an integration or connector is a write: it waits for a person's approval (step 3), and the skill still never posts, sends or approves itself.
+Never promise a connection because an integration or connector has a familiar name. The contributor may answer with product names, but the skill text names the type of system, such as "the accounting system", and its capabilities, never a product: which product a company uses is a company fact.
+
+**Company facts** are read at run time, never written into the skill. The skill lists each one in "Context you need, and where it comes from" and reads it through `tag.knowledge.read` (mapped: the facts kept in the company's knowledge) or `tag.policy.reporting.read` (proposed: the reporting framework, accounting policies, materiality and review thresholds), each only for what its description in capabilities.json covers. When a fact is missing, the skill asks the person and never guesses. A change through an integration or connector is a write: it waits for a person's approval (step 3), and the skill still never posts, sends or approves itself.
 
 When the contributor answers "I don't know":
 
@@ -92,9 +94,9 @@ When the contributor answers "I don't know":
 2. If they still do not know, write the question down as open, ask which role would know, and go on with the next question.
 3. Never fill an open question with a guess of your own.
 
-At the end of the interview, list the open questions. If one concerns the steps, the output or a human point, stop here. Give the contributor the open questions and the summary of everything agreed so far, as one block they can keep. Say: "Take these questions to the person who knows. Then paste this block into a chat with me, and we continue from here."
+At the end of the interview, list the open questions. If one concerns the steps, the output or a human point, stop here: give the contributor the open questions and the summary as one block, and say: "Take these questions to the person who knows. Then paste this block into a chat with me, and we continue from here."
 
-If the workflow copies someone else's published skill, stop: forks need licence checks and hashes ([Forking an upstream skill](../../../CONTRIBUTING.md#forking-an-upstream-skill)), so ask the contributor to bring in the code owner. If it needs a calculation script, say that scripts need tests with hand-derived fixtures and the code owner's help, and ask whether to go on without the script.
+If the workflow copies someone else's published skill, stop and ask the contributor to bring in the code owner ([forking](../../../CONTRIBUTING.md#forking-an-upstream-skill)). If it needs a calculation script, say that scripts need tests with hand-derived fixtures and the code owner's help, and ask whether to go on without one.
 
 Then read your summary back to the contributor: the job, the inputs with sources, who or what uses the result next, the integrations or connectors with the status of each one, the steps with completion conditions, the outputs, the review and the failure handling. Correct it until they agree. Write no file before they agree.
 
@@ -107,13 +109,13 @@ Ask one question at a time. A **human point** is a place where the skill stops s
 1. **What stops the work?** Go through each of these and ask whether it applies: a required input is missing; a difference nobody can explain; the system refuses an operation; an amount is over the organization's threshold; the output is about to leave the team.
 2. **Who decides?** Name a role, for example the controller or the client's finance lead, not a person.
 3. **What does that person receive?** The item, the evidence, and the question to answer.
-4. **What does the skill do while it waits?** It stops, or it goes on with the other items and marks this one open. It never guesses the answer.
+4. **What does the skill do while it waits?** It stops, or it goes on with the other items and marks this one open. It never guesses the answer. The final human point is a hard stop: without an explicit answer from the named role, the skill gives no final output and hands nothing to the next skill. Silence is not approval, and everything until then is marked as a draft.
 
 Then ask: "Which steps does a person still do by hand?" For example approving, posting, sending or signing. Each one becomes a numbered procedure step that waits for that person.
 
 Two rules for every human point:
 
-- **Thresholds come from the organization's policy.** The skill names where it reads them, for example a policy capability, and asks when they are missing. Never write a number into the skill.
+- **Thresholds are company facts** (step 2). Never write a number into the skill.
 - **State what is open, not a score.** The skill says what is missing or unresolved and why. It gives no confidence percentage or score.
 
 For an edit, check that each current human point still holds. If the skill has none, agree one as above, and name it first in the pull request, because the change is then larger than the request.
@@ -169,14 +171,14 @@ Done when the contributor agrees with the result of the made-up case and, if it 
 Go through the skill with the contributor one part at a time. Show each part's text and ask whether it is complete and right:
 
 1. The frontmatter `description`: what the skill does, when to use it, and when not to.
-2. The context table: every input and where it comes from.
+2. The context table: every input and company fact, and where it comes from. Search the whole text for fixed values (an amount, a percentage, a date, an account number); each one becomes a company fact.
 3. What the skill must reach: the integrations or connectors agreed in step 2, now as capability names. Ask whether anything changed since then. Look up a new integration or connector as in step 2.
 4. The procedure: every step with its completion condition, and the steps that wait for a person.
 5. The output: what the skill produces and the evidence behind each item, including how each calculated amount is shown.
 6. When something is missing or wrong: every stop condition, who decides, and what happens meanwhile.
 7. The `tag-skill.json` fields, said in plain words: who it is for, what it reads and writes, and its review conditions.
 
-If a part is empty, or you filled it with a guess, say so. Ask the interview question that answers it, and rewrite the part. Do not go on to the checks while any part is empty or guessed.
+If a part is empty or guessed, say so, ask the interview question that answers it, and rewrite the part before the checks.
 
 Done when the contributor confirms every part, and the human points agree across the procedure, "When something is missing or wrong" and `review`.
 
@@ -190,7 +192,7 @@ npm run catalog:generate
 npm run format:check && npm run lint && npm run typecheck && npm test && npm run test:smoke
 ```
 
-For a failure, read the message, fix the skill, and run the checks again. Explain each fix to the contributor in one sentence. Fix the skill, never the check: the validator, the schemas and the tests define the contract. The only test edits a skill change makes are the pinned name lists and counts a new skill changes ([references/new-skill.md](references/new-skill.md)). If the same failure comes back twice, stop and ask the contributor to bring in the code owner.
+For a failure, fix the skill, never the check, explain the fix in one sentence and run the checks again. The only test edits are the pinned names and counts of a new skill ([references/new-skill.md](references/new-skill.md)). If the same failure comes back twice, ask the contributor to bring in the code owner.
 
 Done when every command passes.
 
@@ -222,7 +224,7 @@ Gate each command separately:
 
 If the push is refused, do not try another way to push. Tell the contributor that nothing is lost, and use the hand-over with the files you already wrote.
 
-Give the contributor the pull request link. Tell them the code owner reviews it and decides whether to merge it, and never to click **Merge pull request** themselves. The `ticket-link` check stays red until the code owner links a ticket or adds the label; that is expected, and the contributor can ignore it.
+Give the contributor the pull request link. The code owner reviews and merges it; the contributor never clicks **Merge pull request**. A red `ticket-link` check is expected until the code owner links a ticket or adds the label.
 
 Done when the pull request is open against `develop`.
 
